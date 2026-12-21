@@ -1,16 +1,40 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import {
   getAllProjectSlugs,
   getProjectBySlug,
   projects,
 } from "@/data/projects";
+import { HowItWorks } from "@/components/one-to-one/how-it-works";
+import { ProductDemo } from "@/components/one-to-one/product-demo";
+import { FadeIn } from "@/components/motion/fade-in";
+import { ProjectGallery } from "@/components/projects/project-gallery";
+import {
+  PROJECTS_NOTE,
+  galleryItems,
+} from "@/components/projects/view-content";
 
 type RouteParams = {
   params: Promise<{ slug: string }>;
 };
+
+/** Lo que va entre comillas invertidas en los textos se muestra como código. */
+function withInlineCode(text: string) {
+  return text.split("`").map((part, i) =>
+    i % 2 === 1 ? (
+      <code
+        key={i}
+        className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.88em] text-foreground"
+      >
+        {part}
+      </code>
+    ) : (
+      part
+    ),
+  );
+}
 
 export function generateStaticParams() {
   return getAllProjectSlugs().map((slug) => ({ slug }));
@@ -41,133 +65,109 @@ export default async function ProjectPage({ params }: RouteParams) {
   const currentIndex = projects.findIndex((p) => p.slug === project.slug);
   const nextProject = projects[(currentIndex + 1) % projects.length];
 
+
   return (
-    <article className="relative">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[-6rem] -z-10 h-[20rem] w-[36rem] -translate-x-1/2 rounded-full bg-brand/15 blur-[120px] dark:bg-brand/20"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[26rem] grid-pattern opacity-30 dark:opacity-40"
-      />
+    <article className="mx-auto max-w-6xl px-5 pt-10 pb-20 sm:px-6 sm:pt-14 sm:pb-28">
+      <Link
+        href="/projects"
+        className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+      >
+        <ArrowLeft className="size-4" aria-hidden />
+        Todos los proyectos
+      </Link>
 
-      <div className="mx-auto max-w-3xl px-5 pt-14 pb-8 sm:px-6 sm:pt-20">
-        <Link
-          href="/projects"
-          className="group inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground cursor-pointer"
+      <header className="mt-10">
+        <p className="text-lg font-semibold text-brand">{project.title}</p>
+        <h1 className="mt-3 max-w-[24ch] text-[clamp(2.1rem,5vw,3.75rem)] leading-[1.05] font-semibold text-balance">
+          {project.hero.headline}
+        </h1>
+        <p className="mt-7 max-w-[65ch] text-lg leading-relaxed text-pretty text-muted-foreground sm:text-xl sm:leading-relaxed">
+          {project.hero.lede}
+        </p>
+      </header>
+
+      <dl className="mt-12 grid gap-x-10 gap-y-6 border-y border-border py-7 sm:grid-cols-2 lg:grid-cols-3">
+        {[
+          { label: "Año", value: project.year },
+          { label: "Rol", value: project.role },
+          ...(project.highlights ?? []),
+          { label: "Tecnologías", value: project.stack.join(", ") },
+        ].map((item) => (
+          <div key={item.label}>
+            <dt className="text-[15px] text-muted-foreground">{item.label}</dt>
+            <dd className="mt-1 font-medium text-pretty">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      {project.links?.repo ? (
+        <a
+          href={project.links.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-7 inline-flex h-12 items-center rounded-xl border border-border bg-card px-5 font-medium transition-colors hover:bg-accent"
         >
-          <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-1" />
-          Todos los proyectos
-        </Link>
+          Ver el código en GitHub
+        </a>
+      ) : null}
 
-        <header className="mt-12">
-          <p className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-brand">
-            <span className="h-px w-8 bg-brand" />
-            {project.hero.eyebrow}
+      {project.productDemo ? (
+        <>
+          <div className="mt-14">
+            <ProductDemo />
+          </div>
+          <section className="mt-20 sm:mt-28">
+            <h2 className="text-[clamp(1.6rem,3vw,2.25rem)] leading-[1.12] font-semibold">
+              Cómo funciona
+            </h2>
+            <div className="mt-10">
+              <HowItWorks />
+            </div>
+          </section>
+        </>
+      ) : null}
+
+      {project.views ? (
+        <div className="mt-14">
+          <ProjectGallery
+            layout="grid"
+            project={project.title}
+            items={galleryItems(project.views)}
+          />
+          <p className="mt-8 text-sm text-muted-foreground">
+            {PROJECTS_NOTE} {project.viewsNote}
           </p>
-          <h1 className="mt-5 text-balance text-4xl font-semibold tracking-tight leading-[1.1] sm:text-5xl md:text-6xl">
-            {project.hero.headline}
-          </h1>
-          <p className="mt-8 text-pretty text-lg leading-relaxed text-muted-foreground">
-            {project.hero.lede}
-          </p>
-        </header>
+        </div>
+      ) : null}
 
-        <dl className="mt-14 grid grid-cols-2 gap-6 rounded-2xl border border-border/60 glass px-6 py-5 sm:grid-cols-4">
-          <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Año
-            </dt>
-            <dd className="mt-1.5 font-mono text-sm">{project.year}</dd>
-          </div>
-          <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Rol
-            </dt>
-            <dd className="mt-1.5 text-sm">{project.role}</dd>
-          </div>
-          <div className="col-span-2">
-            <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Stack
-            </dt>
-            <dd className="mt-1.5 flex flex-wrap gap-1.5">
-              {project.stack.map((s) => (
-                <span
-                  key={s}
-                  className="rounded-md border border-border/70 bg-background/60 px-2 py-0.5 text-[11px] font-medium text-muted-foreground"
-                >
-                  {s}
-                </span>
-              ))}
-            </dd>
-          </div>
-        </dl>
-
-        {project.highlights && project.highlights.length > 0 ? (
-          <ul className="mt-12 grid gap-3 sm:grid-cols-3">
-            {project.highlights.map((h) => (
-              <li
-                key={h.label}
-                className="rounded-2xl border border-border/60 glass p-5"
-              >
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand">
-                  {h.label}
-                </p>
-                <p className="mt-2.5 text-sm font-medium leading-relaxed">
-                  {h.value}
-                </p>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
-        <div className="mt-20 space-y-16">
-          {project.sections.map((section, i) => (
-            <section key={section.title} className="relative">
-              <div className="flex items-baseline gap-4">
-                <span className="font-mono text-xs text-muted-foreground">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+      <div className="mt-16 space-y-20 sm:mt-20 sm:space-y-28">
+        {project.sections.map((section) => (
+          <section key={section.title}>
+            <FadeIn y={24}>
+              <div className="grid gap-5 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+                <h2 className="text-[clamp(1.6rem,3vw,2.25rem)] leading-[1.12] font-semibold text-balance">
                   {section.title}
                 </h2>
+                <div className="max-w-[65ch] space-y-5 text-[17px] leading-relaxed text-pretty text-muted-foreground">
+                  {section.body.map((paragraph) => (
+                    <p key={paragraph}>{withInlineCode(paragraph)}</p>
+                  ))}
+                </div>
               </div>
-              <div className="mt-6 space-y-5 pl-10 text-pretty text-[17px] leading-relaxed text-muted-foreground max-w-[65ch]">
-                {section.body.map((paragraph, j) => (
-                  <p key={j}>{paragraph}</p>
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
+            </FadeIn>
+          </section>
+        ))}
       </div>
 
-      <div className="mx-auto max-w-3xl px-5 py-20 sm:px-6">
-        <Link
-          href={`/projects/${nextProject.slug}`}
-          className="group relative flex items-center justify-between overflow-hidden rounded-2xl border border-border/60 glass p-6 transition-all duration-500 hover:border-brand/40 hover:shadow-[0_20px_60px_-20px_var(--brand)] cursor-pointer"
-        >
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -top-24 -right-24 h-48 w-48 rounded-full bg-brand/0 blur-3xl transition-all duration-700 group-hover:bg-brand/20"
-          />
-          <div className="relative">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Siguiente proyecto
-            </p>
-            <p className="mt-1.5 text-xl font-semibold tracking-tight transition-colors group-hover:text-brand">
-              {nextProject.title}
-            </p>
-          </div>
-          <span
-            aria-hidden
-            className="relative inline-flex size-10 items-center justify-center rounded-full border border-border/70 bg-background/60 text-muted-foreground transition-all duration-300 group-hover:border-brand/40 group-hover:bg-brand/10 group-hover:text-brand"
-          >
-            <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </span>
-        </Link>
-      </div>
+      <Link
+        href={`/projects/${nextProject.slug}`}
+        className="group mt-20 block border-t border-border pt-8 sm:mt-28"
+      >
+        <span className="text-muted-foreground">Siguiente proyecto</span>
+        <span className="mt-1 block text-2xl font-semibold underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-electric sm:text-3xl">
+          {nextProject.title}
+        </span>
+      </Link>
     </article>
   );
 }

@@ -1,21 +1,20 @@
 export const siteConfig = {
   name: "José Alberto Morales Solórzano",
-  shortName: "José Alberto",
-  role: "Ingeniero de Software · Full-Stack",
+  shortName: "José Alberto Morales",
+  role: "Ingeniero de software",
   location: "Chiapas, México",
   tagline:
-    "Ingeniero de software full-stack. Construyo producto de punta a punta, del prototipo al deploy.",
+    "Ingeniero de software full-stack. Convierto ideas en software útil: la interfaz, el servidor, la base de datos y la inteligencia artificial.",
   email: "jagvms117@gmail.com",
-  url: "https://jalmorales.dev",
+  url: "https://dev-jal.vercel.app",
   socials: {
     github: "https://github.com/JAL117",
-    linkedin:
-      "https://www.linkedin.com/in/jos%C3%A9-alberto-morales-sol%C3%B3rzano-34abb3249/",
+    linkedin: "https://www.linkedin.com/in/jal117/",
   },
   nav: [
-    { label: "Inicio", href: "/" },
-    { label: "Proyectos", href: "/projects" },
     { label: "Sobre mí", href: "/about" },
+    { label: "Experiencia", href: "/#experiencia" },
+    { label: "Proyectos", href: "/projects" },
   ],
 } as const;
 

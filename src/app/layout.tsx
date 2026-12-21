@@ -1,37 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, DM_Sans, JetBrains_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
+import { MotionProvider } from "@/components/motion/motion-provider";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { siteConfig } from "@/lib/site-config";
 
-const dmSans = DM_Sans({
-  variable: "--font-sans",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-heading",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
+  axes: ["wdth"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Software Engineer`,
+    default: `${siteConfig.name}, ingeniero de software`,
     template: `%s · ${siteConfig.name}`,
   },
-  description:
-    "Ingeniero de software full-stack. Construyo producto de punta a punta: web, mobile, backend, datos y agentes de IA.",
+  description: siteConfig.tagline,
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   openGraph: {
@@ -39,12 +28,12 @@ export const metadata: Metadata = {
     locale: "es_MX",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — Software Engineer`,
+    title: `${siteConfig.name}, ingeniero de software`,
     description: siteConfig.tagline,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Software Engineer`,
+    title: `${siteConfig.name}, ingeniero de software`,
     description: siteConfig.tagline,
   },
 };
@@ -52,11 +41,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f5fc" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0a1a" },
   ],
 };
 
@@ -68,7 +56,8 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${dmSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${archivo.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body
@@ -77,13 +66,15 @@ export default function RootLayout({
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
-          <Nav />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <MotionProvider>
+            <Nav />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>

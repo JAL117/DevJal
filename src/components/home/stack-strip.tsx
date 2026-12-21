@@ -1,85 +1,51 @@
-type StackGroup = {
-  label: string;
-  items: readonly string[];
-};
-
-const STACK: readonly StackGroup[] = [
+const STACK = [
   {
-    label: "Frontend",
-    items: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind 4",
-      "shadcn/ui",
-      "Framer Motion",
-    ],
+    label: "Interfaz",
+    items: "Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Tiptap",
   },
   {
-    label: "Backend",
-    items: ["NestJS", "Fastify", "Node.js", "Prisma", "RabbitMQ", "Socket.io"],
+    label: "Datos y servidor",
+    items: "Supabase, PostgreSQL con RLS, Node.js, Vercel, Stripe",
   },
   {
-    label: "Data & Infra",
-    items: [
-      "Supabase",
-      "PostgreSQL + RLS",
-      "Neon",
-      "Vercel",
-      "Stripe",
-      "WhatsApp Cloud API",
-    ],
+    label: "Móvil",
+    items: "Flutter, Firebase",
   },
   {
-    label: "IA & Agentes",
-    items: [
-      "Vercel AI SDK",
-      "Claude Skills",
-      "MCP",
-      "Google Gemini",
-      "Prompt caching",
-    ],
+    label: "IA",
+    items:
+      "Vercel AI SDK, Claude, Gemini, MCP, prompt caching, visión y transcripción",
   },
-];
+  {
+    label: "Mensajería",
+    items: "WhatsApp Cloud API, colas con reintentos, tiempo real, FFmpeg",
+  },
+  {
+    label: "Ciencia de datos",
+    items: "Python, pandas, scikit-learn, algoritmos genéticos",
+  },
+] as const;
 
 export function StackStrip() {
   return (
-    <section className="relative mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-28">
-      <div className="mb-12">
-        <p className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-brand">
-          <span className="h-px w-8 bg-brand" />
-          Stack
-        </p>
-        <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-          Herramientas con las que construyo
+    <section className="border-t border-border">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <h2 className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.08] font-semibold text-balance">
+          Con qué trabajo
         </h2>
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {STACK.map((group) => (
-          <div
-            key={group.label}
-            className="group relative overflow-hidden rounded-2xl border border-border/70 glass p-6 transition-all duration-500 hover:border-brand/30 hover:shadow-[0_12px_40px_-12px_var(--brand)]"
-          >
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-            />
-            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground transition-colors duration-300 group-hover:text-brand">
-              {group.label}
-            </p>
-            <ul className="mt-5 flex flex-wrap gap-1.5">
-              {group.items.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-md bg-background/60 px-2 py-1 text-[11px] font-medium text-foreground/80 ring-1 ring-inset ring-border/60 transition-colors hover:ring-border"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <dl className="space-y-6">
+          {STACK.map((group) => (
+            <div
+              key={group.label}
+              className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-6"
+            >
+              <dt className="font-semibold">{group.label}</dt>
+              <dd className="leading-relaxed text-muted-foreground">
+                {group.items}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
