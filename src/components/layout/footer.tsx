@@ -1,57 +1,36 @@
-import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 
+const LINKS = [
+  { label: siteConfig.email, href: `mailto:${siteConfig.email}` },
+  { label: "GitHub", href: siteConfig.socials.github },
+  { label: "LinkedIn", href: siteConfig.socials.linkedin },
+] as const;
+
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="relative mt-32 border-t border-border/50">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-brand/40 to-transparent"
-      />
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-14 sm:flex-row sm:items-start sm:justify-between sm:px-6">
-        <div className="flex flex-col gap-1.5">
-          <div className="flex items-center gap-2.5">
-            <span className="flex size-7 items-center justify-center rounded-lg bg-gradient-to-br from-brand to-purple-600 text-brand-foreground text-xs font-bold shadow-sm">
-              J
-            </span>
-            <p className="text-sm font-medium">{siteConfig.name}</p>
-          </div>
-          <p className="text-xs text-muted-foreground">
-            {siteConfig.role} · {siteConfig.location}
+    <footer className="border-t border-border">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 text-[15px] sm:flex-row sm:items-start sm:justify-between sm:px-6">
+        <div>
+          <p className="font-semibold">{siteConfig.name}</p>
+          <p className="mt-1 text-muted-foreground">
+            {siteConfig.role} en {siteConfig.location}
           </p>
         </div>
-
-        <div className="flex flex-col gap-3 text-sm text-muted-foreground sm:items-end">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <Link
-              href={`mailto:${siteConfig.email}`}
-              className="transition-colors hover:text-foreground cursor-pointer"
-            >
-              {siteConfig.email}
-            </Link>
-            <a
-              href={siteConfig.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-foreground cursor-pointer"
-            >
-              GitHub
-            </a>
-            <a
-              href={siteConfig.socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-foreground cursor-pointer"
-            >
-              LinkedIn
-            </a>
-          </div>
-          <p className="font-mono text-[11px] text-muted-foreground/80">
-            © {year} · {siteConfig.name}
-          </p>
-        </div>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 text-muted-foreground">
+          {LINKS.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                {...(link.href.startsWith("http")
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+                className="transition-colors hover:text-foreground"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );
