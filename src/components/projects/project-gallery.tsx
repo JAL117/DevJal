@@ -9,6 +9,7 @@ import {
 } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useLocale } from "@/components/i18n/locale-provider";
 import { cn } from "@/lib/utils";
 
 export type GalleryItem = {
@@ -30,16 +31,36 @@ type ProjectGalleryProps = {
   layout: "strip" | "grid";
 };
 
+const TEXT = {
+  es: {
+    screensOf: "Pantallas de",
+    enlarge: "Ampliar",
+    position: (at: number, total: number) => `Pantalla ${at} de ${total}.`,
+    close: "Cerrar",
+    previous: "Pantalla anterior",
+    next: "Pantalla siguiente",
+  },
+  en: {
+    screensOf: "Screens from",
+    enlarge: "Enlarge",
+    position: (at: number, total: number) => `Screen ${at} of ${total}.`,
+    close: "Close",
+    previous: "Previous screen",
+    next: "Next screen",
+  },
+};
+
 const isTall = (item: GalleryItem) => item.ratio < 1;
 
 export function ProjectGallery({ items, project, layout }: ProjectGalleryProps) {
+  const t = TEXT[useLocale()];
   const [open, setOpen] = useState<number | null>(null);
 
   const thumbnail = (item: GalleryItem, className?: string) => (
     <button
       type="button"
       onClick={() => setOpen(items.indexOf(item))}
-      aria-label={`Ampliar: ${item.title}`}
+      aria-label={`${t.enlarge}: ${item.title}`}
       className={cn(
         "group block w-full cursor-zoom-in text-left transition-transform duration-300 ease-out hover:-translate-y-1.5",
         isTall(item) ? "rounded-[1.4rem]" : "rounded-xl",
@@ -60,7 +81,7 @@ export function ProjectGallery({ items, project, layout }: ProjectGalleryProps) 
   return (
     <>
       {layout === "strip" ? (
-        <Strip label={`Pantallas de ${project}`}>
+        <Strip label={`${t.screensOf} ${project}`}>
           {items.map((item) => (
             <li
               key={item.id}
@@ -220,6 +241,7 @@ function Lightbox({
   index: number | null;
   onChange: (index: number | null) => void;
 }) {
+  const t = TEXT[useLocale()];
   const ref = useRef<HTMLDialogElement>(null);
   const [direction, setDirection] = useState(0);
   const isOpen = index !== null;
@@ -245,7 +267,7 @@ function Lightbox({
   return (
     <dialog
       ref={ref}
-      aria-label={`Pantallas de ${project}`}
+      aria-label={`${t.screensOf} ${project}`}
       onClose={() => onChange(null)}
       onClick={(event) => {
         if (event.target === event.currentTarget) onChange(null);
@@ -291,14 +313,14 @@ function Lightbox({
               {item.caption}
             </p>
             <p className="mt-2 text-sm text-muted-foreground">
-              {item.note} Pantalla {(index ?? 0) + 1} de {items.length}.
+              {item.note} {t.position((index ?? 0) + 1, items.length)}
             </p>
           </div>
         </div>
       ) : null}
       <button
         type="button"
-        aria-label="Cerrar"
+        aria-label={t.close}
         onClick={() => onChange(null)}
         className="fixed top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full border border-border bg-card transition-colors hover:bg-accent sm:top-5 sm:right-5"
       >
@@ -306,7 +328,7 @@ function Lightbox({
       </button>
       <button
         type="button"
-        aria-label="Pantalla anterior"
+        aria-label={t.previous}
         onClick={() => move(-1)}
         className="fixed bottom-3 left-3 grid size-11 cursor-pointer place-items-center rounded-full border border-border bg-card transition-colors hover:bg-accent sm:top-1/2 sm:bottom-auto sm:left-5 sm:-translate-y-1/2"
       >
@@ -314,7 +336,7 @@ function Lightbox({
       </button>
       <button
         type="button"
-        aria-label="Pantalla siguiente"
+        aria-label={t.next}
         onClick={() => move(1)}
         className="fixed right-3 bottom-3 grid size-11 cursor-pointer place-items-center rounded-full border border-border bg-card transition-colors hover:bg-accent sm:top-1/2 sm:right-5 sm:bottom-auto sm:-translate-y-1/2"
       >

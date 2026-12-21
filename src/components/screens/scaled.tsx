@@ -24,7 +24,13 @@ export function Scaled({
   children,
 }: ScaledProps) {
   return (
-    <div role="img" aria-label={label} className="pantalla-marco select-none">
+    // Los sistemas recreados están en español, también en la versión en inglés del sitio.
+    <div
+      lang="es"
+      role="img"
+      aria-label={label}
+      className="pantalla-marco select-none"
+    >
       <div
         className={cn("pantalla relative overflow-hidden", className)}
         style={{ "--ancho": width, height: u(height), ...style } as CSSProperties}
