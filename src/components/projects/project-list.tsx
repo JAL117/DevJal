@@ -1,13 +1,20 @@
 import Link from "next/link";
 import type { Project } from "@/data/projects";
+import { localeHref, type Locale } from "@/lib/i18n";
 
-export function ProjectList({ projects }: { projects: readonly Project[] }) {
+export function ProjectList({
+  projects,
+  lang,
+}: {
+  projects: readonly Project[];
+  lang: Locale;
+}) {
   return (
     <ul className="divide-y divide-border border-y border-border">
       {projects.map((project) => (
         <li key={project.slug}>
           <Link
-            href={`/projects/${project.slug}`}
+            href={localeHref(`/projects/${project.slug}`, lang)}
             className="group grid gap-3 py-8 md:grid-cols-[15rem_1fr] md:gap-10"
           >
             <div>

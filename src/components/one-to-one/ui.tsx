@@ -11,6 +11,7 @@ import {
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
+import { useLocale } from "@/components/i18n/locale-provider";
 import { cn } from "@/lib/utils";
 
 /*
@@ -232,6 +233,7 @@ export function Typed({
 }
 
 export function Counter({ to, seconds }: { to: number; seconds: number }) {
+  const lang = useLocale();
   const reduced = useReducedMotion();
   const [value, setValue] = useState(0);
 
@@ -245,5 +247,6 @@ export function Counter({ to, seconds }: { to: number; seconds: number }) {
     return () => counting.stop();
   }, [to, seconds, reduced]);
 
-  return <>{(reduced ? to : value).toLocaleString("es-MX")}</>;
+  const shown = reduced ? to : value;
+  return <>{shown.toLocaleString(lang === "es" ? "es-MX" : "en-US")}</>;
 }

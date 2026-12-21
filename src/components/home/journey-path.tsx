@@ -13,15 +13,20 @@ import {
 } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { FadeIn } from "@/components/motion/fade-in";
+import { useLocale } from "@/components/i18n/locale-provider";
 import { journey, type Stop } from "@/data/journey";
+import { localeHref, localize } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const HEIGHT = 260;
 const TOP_LANE = 92;
 const BOTTOM_LANE = 168;
 
-const isProject = (stop: Stop) => stop.kind === "proyecto";
-const laneY = (stop: Stop) => (isProject(stop) ? BOTTOM_LANE : TOP_LANE);
+/** Dónde va cada parada no depende del idioma. */
+type Place = Pick<Stop, "kind">;
+
+const isProject = (stop: Place) => stop.kind === "proyecto";
+const laneY = (stop: Place) => (isProject(stop) ? BOTTOM_LANE : TOP_LANE);
 const stopX = (index: number) => ((index + 0.5) / journey.length) * 100;
 
 const PATH = journey
@@ -53,17 +58,35 @@ function pointAt(t: number) {
 
 const LAST = journey.length - 1;
 
-const KIND_LABEL = {
-  estudio: "Estudios",
-  trabajo: "Trabajo",
-  proyecto: "Proyecto",
-} as const;
+const TEXT = {
+  es: {
+    title: "Mi camino no fue en línea recta",
+    kinds: { estudio: "Estudios", trabajo: "Trabajo", proyecto: "Proyecto" },
+    work: "Trabajo y estudios",
+    projects: "Proyectos",
+    previous: "Parada anterior",
+    next: "Parada siguiente",
+  },
+  en: {
+    title: "My path wasn't a straight line",
+    kinds: { estudio: "Studies", trabajo: "Work", proyecto: "Project" },
+    work: "Work and studies",
+    projects: "Projects",
+    previous: "Previous stop",
+    next: "Next stop",
+  },
+};
+
+function useStops() {
+  return localize<readonly Stop[]>(journey, useLocale());
+}
 
 function StopLink({ stop }: { stop: Stop }) {
+  const lang = useLocale();
   if (!stop.link) return null;
   return (
     <Link
-      href={stop.link.href}
+      href={localeHref(stop.link.href, lang)}
       className="mt-3 inline-block font-medium text-brand underline decoration-brand/40 underline-offset-4 hover:decoration-brand"
     >
       {stop.link.label}
@@ -74,6 +97,8 @@ function StopLink({ stop }: { stop: Stop }) {
 
 /** Recorrido horizontal: arriba el trabajo y los estudios, abajo los proyectos. */
 function WidePath() {
+  const t = TEXT[useLocale()];
+  const stops = useStops();
   const [selected, setSelected] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const travelRef = useRef<AnimationPlaybackControls | null>(null);
@@ -156,7 +181,7 @@ function WidePath() {
             vectorEffect="non-scaling-stroke"
           />
         </motion.svg>
-        {journey.map((stop, i) => {
+        {stops.map((stop, i) => {
           const active = i === selected;
           const below = isProject(stop);
           return (
@@ -211,7 +236,7 @@ function WidePath() {
       <div className="mt-6 flex items-start justify-between gap-10 border-t border-border pt-8">
         {/* Todas las paradas comparten celda: la página no brinca al cambiar. */}
         <div className="grid flex-1">
-          {journey.map((stop, i) => (
+          {stops.map((stop, i) => (
             <div
               key={stop.id}
               className={cn(
@@ -220,7 +245,7 @@ function WidePath() {
               )}
             >
               <div>
-                <p className="font-semibold">{KIND_LABEL[stop.kind]}</p>
+                <p className="font-semibold">{t.kinds[stop.kind]}</p>
                 <p className="mt-1 text-muted-foreground">{stop.period}</p>
               </div>
               <div>
@@ -236,7 +261,7 @@ function WidePath() {
         <div className="flex shrink-0 gap-2">
           <button
             type="button"
-            aria-label="Parada anterior"
+            aria-label={t.previous}
             disabled={selected === 0}
             onClick={() => goTo(selected - 1)}
             className="grid size-11 cursor-pointer place-items-center rounded-xl border border-border transition-colors hover:bg-accent disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
@@ -245,7 +270,7 @@ function WidePath() {
           </button>
           <button
             type="button"
-            aria-label="Parada siguiente"
+            aria-label={t.next}
             disabled={selected === journey.length - 1}
             onClick={() => goTo(selected + 1)}
             className="grid size-11 cursor-pointer place-items-center rounded-xl border border-border transition-colors hover:bg-accent disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
@@ -260,12 +285,15 @@ function WidePath() {
 
 /** Recorrido vertical para pantallas chicas: la línea va y viene entre dos carriles. */
 function TallPath() {
+  const lang = useLocale();
+  const t = TEXT[lang];
+  const stops = useStops();
   const laneX = (stop: Stop) => (isProject(stop) ? 38 : 10);
 
   return (
     <ol className="lg:hidden">
-      {journey.map((stop, i) => {
-        const next = journey[i + 1];
+      {stops.map((stop, i) => {
+        const next = stops[i + 1];
         const x = laneX(stop);
         return (
           <FadeIn
@@ -299,7 +327,9 @@ function TallPath() {
               )}
             />
             <p className="text-[15px] text-muted-foreground">
-              {KIND_LABEL[stop.kind]}, {stop.period.toLowerCase()}
+              {t.kinds[stop.kind]},{" "}
+              {/* En inglés los meses van con mayúscula. */}
+              {lang === "es" ? stop.period.toLowerCase() : stop.period}
             </p>
             <h3 className="mt-0.5 text-xl font-semibold">{stop.name}</h3>
             <p className="mt-1.5 leading-relaxed text-pretty text-muted-foreground">
@@ -314,12 +344,14 @@ function TallPath() {
 }
 
 export function JourneyPath() {
+  const t = TEXT[useLocale()];
+
   return (
     <section className="border-y border-border bg-card">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <h2 className="text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold text-balance">
-            Mi camino no fue en línea recta
+            {t.title}
           </h2>
           <ul className="flex gap-6 text-[15px] text-muted-foreground">
             <li className="flex items-center gap-2">
@@ -327,14 +359,14 @@ export function JourneyPath() {
                 aria-hidden
                 className="size-3 rounded-full border-[3px] border-electric"
               />
-              Trabajo y estudios
+              {t.work}
             </li>
             <li className="flex items-center gap-2">
               <span
                 aria-hidden
                 className="size-3 rounded-full border-[3px] border-brand"
               />
-              Proyectos
+              {t.projects}
             </li>
           </ul>
         </div>

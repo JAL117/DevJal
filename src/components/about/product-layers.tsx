@@ -9,36 +9,50 @@ import {
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
+import { useLocale } from "@/components/i18n/locale-provider";
+import type { Text } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 /** De arriba hacia abajo, como se apilan en un producto. */
 const LAYERS: readonly {
-  name: string;
-  text: string;
+  name: Text;
+  text: Text;
   tools: string;
   Icon: LucideIcon;
 }[] = [
   {
-    name: "La interfaz",
-    text: "Lo que la persona ve y toca, en web o en el teléfono.",
+    name: { es: "La interfaz", en: "The interface" },
+    text: {
+      es: "Lo que la persona ve y toca, en web o en el teléfono.",
+      en: "What people see and touch, on the web or on their phone.",
+    },
     tools: "Next.js, React, TypeScript, Tailwind CSS, Flutter",
     Icon: LayoutTemplate,
   },
   {
-    name: "La inteligencia artificial",
-    text: "Los modelos que leen, deciden o redactan.",
+    name: { es: "La inteligencia artificial", en: "The artificial intelligence" },
+    text: {
+      es: "Los modelos que leen, deciden o redactan.",
+      en: "The models that read, decide or write.",
+    },
     tools: "Claude, Gemini, Vercel AI SDK, MCP, scikit-learn",
     Icon: Sparkles,
   },
   {
-    name: "El servidor",
-    text: "Las reglas del negocio y la conexión con otros sistemas.",
+    name: { es: "El servidor", en: "The server" },
+    text: {
+      es: "Las reglas del negocio y la conexión con otros sistemas.",
+      en: "The business rules and the connection to other systems.",
+    },
     tools: "Node.js, Vercel, Python, WhatsApp Cloud API",
     Icon: Server,
   },
   {
-    name: "La base de datos",
-    text: "Donde vive la información, con permisos por persona.",
+    name: { es: "La base de datos", en: "The database" },
+    text: {
+      es: "Donde vive la información, con permisos por persona.",
+      en: "Where the information lives, with permissions for each person.",
+    },
     tools: "PostgreSQL, Supabase, MySQL",
     Icon: Database,
   },
@@ -50,6 +64,7 @@ const SLIDE = "30%";
 const PASS_MS = 1700;
 
 export function ProductLayers() {
+  const lang = useLocale();
   const rootRef = useRef<HTMLDivElement>(null);
   const inView = useInView(rootRef, { amount: 0.45 });
   const reduced = useReducedMotion() ?? false;
@@ -94,7 +109,7 @@ export function ProductLayers() {
             const level = LAYERS.length - 1 - i;
             return (
               <motion.span
-                key={name}
+                key={name.es}
                 onPointerEnter={() => choose(i)}
                 className={cn(
                   "absolute inset-0 grid place-items-center rounded-3xl border-2 transition-[background-color,color,border-color] duration-300",
@@ -130,7 +145,7 @@ export function ProductLayers() {
         {LAYERS.map((layer, i) => {
           const active = i === selected;
           return (
-            <li key={layer.name}>
+            <li key={layer.name.es}>
               <button
                 type="button"
                 aria-expanded={active}
@@ -150,7 +165,7 @@ export function ProductLayers() {
                       active ? "text-brand" : "text-muted-foreground",
                     )}
                   />
-                  {layer.name}
+                  {layer.name[lang]}
                 </span>
                 <motion.span
                   className="block overflow-hidden"
@@ -163,7 +178,7 @@ export function ProductLayers() {
                   transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <span className="block pt-2 pl-8 leading-relaxed">
-                    {layer.text}
+                    {layer.text[lang]}
                   </span>
                   <span className="mt-1 block pl-8 text-[15px] leading-relaxed text-muted-foreground">
                     {layer.tools}

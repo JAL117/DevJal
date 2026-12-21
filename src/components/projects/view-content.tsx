@@ -3,8 +3,10 @@ import type { ProjectView } from "@/data/projects";
 import { SCREENS, screenRatio } from "@/components/screens";
 import type { GalleryItem } from "./project-gallery";
 
-export const PROJECTS_NOTE =
-  "Capturas y recreaciones hechas a partir del código de cada proyecto, con datos de ejemplo.";
+export const PROJECTS_NOTE = {
+  es: "Capturas y recreaciones hechas a partir del código de cada proyecto, con datos de ejemplo.",
+  en: "Screenshots and recreations made from each project's code, with sample data. The systems were built for Spanish-speaking users, so their screens are in Spanish.",
+};
 
 function ViewContent({ view, sizes }: { view: ProjectView; sizes: string }) {
   if ("screen" in view) {

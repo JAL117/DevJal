@@ -3,12 +3,16 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { experience } from "@/data/experience";
+import { useLocale } from "@/components/i18n/locale-provider";
+import { experience, type Experience } from "@/data/experience";
+import { localeHref, localize } from "@/lib/i18n";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /** La línea se llena conforme se baja, y cada puesto se enciende al llegar. */
 export function ExperienceTimeline() {
+  const lang = useLocale();
+  const jobs = localize<readonly Experience[]>(experience, lang);
   const ref = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -27,7 +31,7 @@ export function ExperienceTimeline() {
           style={{ scaleY }}
         />
       </span>
-      {experience.map((job) => (
+      {jobs.map((job) => (
         <li
           key={job.company}
           className="relative pb-16 pl-11 last:pb-0 lg:grid lg:grid-cols-[17rem_1fr] lg:pl-0"
@@ -74,10 +78,10 @@ export function ExperienceTimeline() {
             {job.href ? (
               <motion.div variants={RISE}>
                 <Link
-                  href={job.href}
+                  href={localeHref(job.href, lang)}
                   className="mt-6 inline-block font-medium text-brand underline decoration-brand/40 underline-offset-4 hover:decoration-brand"
                 >
-                  Ver cómo funciona
+                  {lang === "es" ? "Ver cómo funciona" : "See how it works"}
                 </Link>
               </motion.div>
             ) : null}

@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Languages, Menu, X } from "lucide-react";
+import { localeHref, stripLocale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site-config";
+import { LanguageLink, OTHER_LANGUAGE } from "@/components/i18n/language-link";
+import { useLocale } from "@/components/i18n/locale-provider";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { GithubIcon, LinkedinIcon } from "@/components/icons/brand";
 import { cn } from "@/lib/utils";
@@ -14,13 +17,36 @@ const SOCIALS = [
   { label: "LinkedIn", href: siteConfig.socials.linkedin, Icon: LinkedinIcon },
 ] as const;
 
+const TEXT = {
+  es: {
+    main: "Principal",
+    menu: "Menú",
+    open: "Abrir menú",
+    close: "Cerrar menú",
+    home: "Inicio",
+    email: "Correo",
+  },
+  en: {
+    main: "Main",
+    menu: "Menu",
+    open: "Open menu",
+    close: "Close menu",
+    home: "Home",
+    email: "Email",
+  },
+};
+
 function isActive(pathname: string, href: string) {
   if (pathname === href) return true;
   return pathname.startsWith(`${href}/`);
 }
 
 export function Nav() {
-  const pathname = usePathname();
+  const lang = useLocale();
+  const t = TEXT[lang];
+  const other = OTHER_LANGUAGE[lang];
+  // En español la página se arma en `/es/…` y se ve sin prefijo: se compara sin él.
+  const pathname = stripLocale(usePathname());
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -40,7 +66,7 @@ export function Nav() {
     <header className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
         <Link
-          href="/"
+          href={localeHref("/", lang)}
           onClick={() => setMobileOpen(false)}
           className="flex items-center gap-2.5 font-semibold [font-stretch:108%]"
         >
@@ -48,13 +74,13 @@ export function Nav() {
           {siteConfig.shortName}
         </Link>
 
-        <nav aria-label="Principal" className="hidden gap-1 md:flex">
+        <nav aria-label={t.main} className="hidden gap-1 md:flex">
           {siteConfig.nav.map((item) => {
             const active = isActive(pathname, item.href);
             return (
               <Link
                 key={item.href}
-                href={item.href}
+                href={localeHref(item.href, lang)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "rounded-lg px-3 py-2 text-[15px] transition-colors",
@@ -63,7 +89,7 @@ export function Nav() {
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                {item.label}
+                {item.label[lang]}
               </Link>
             );
           })}
@@ -82,10 +108,14 @@ export function Nav() {
               <Icon className="size-4" />
             </a>
           ))}
+          <LanguageLink className="hidden size-10 items-center justify-center rounded-full border border-border bg-background/60 text-sm font-semibold text-muted-foreground transition-colors hover:border-foreground/20 hover:bg-accent hover:text-foreground md:inline-flex">
+            <span aria-hidden>{other.short}</span>
+            <span className="sr-only">{other.label}</span>
+          </LanguageLink>
           <ThemeToggle className="size-10" />
           <button
             type="button"
-            aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-label={mobileOpen ? t.close : t.open}
             aria-expanded={mobileOpen}
             aria-controls="menu-movil"
             onClick={() => setMobileOpen((open) => !open)}
@@ -101,11 +131,17 @@ export function Nav() {
         hidden={!mobileOpen}
         className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-border bg-background px-5 py-6 md:hidden"
       >
-        <nav aria-label="Menú" className="divide-y divide-border">
-          {[{ label: "Inicio", href: "/" }, ...siteConfig.nav].map((item) => (
+        <nav aria-label={t.menu} className="divide-y divide-border">
+          {[
+            { label: t.home, href: "/" },
+            ...siteConfig.nav.map(({ label, href }) => ({
+              label: label[lang],
+              href,
+            })),
+          ].map((item) => (
             <Link
               key={item.href}
-              href={item.href}
+              href={localeHref(item.href, lang)}
               aria-current={isActive(pathname, item.href) ? "page" : undefined}
               onClick={() => setMobileOpen(false)}
               className="block py-4 text-2xl font-semibold aria-[current=page]:text-brand"
@@ -114,6 +150,10 @@ export function Nav() {
             </Link>
           ))}
         </nav>
+        <LanguageLink className="mt-8 inline-flex h-12 items-center gap-2.5 rounded-xl border border-border bg-card px-5 font-medium transition-colors hover:bg-accent">
+          <Languages className="size-5 text-brand" aria-hidden />
+          {other.label}
+        </LanguageLink>
         <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-muted-foreground">
           {SOCIALS.map(({ label, href }) => (
             <a
@@ -130,7 +170,7 @@ export function Nav() {
             href={`mailto:${siteConfig.email}`}
             className="py-1 hover:text-foreground"
           >
-            Correo
+            {t.email}
           </a>
         </div>
       </div>

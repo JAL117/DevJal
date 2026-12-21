@@ -1,40 +1,55 @@
-const STACK = [
+import { localize, type Locale, type Localizable } from "@/lib/i18n";
+
+type Group = { label: string; items: string };
+
+const STACK: Localizable<readonly Group[]> = [
   {
-    label: "Interfaz",
+    label: { es: "Interfaz", en: "Interface" },
     items: "Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Tiptap",
   },
   {
-    label: "Datos y servidor",
-    items: "Supabase, PostgreSQL con RLS, Node.js, Vercel, Stripe",
+    label: { es: "Datos y servidor", en: "Data and server" },
+    items: {
+      es: "Supabase, PostgreSQL con RLS, Node.js, Vercel, Stripe",
+      en: "Supabase, PostgreSQL with RLS, Node.js, Vercel, Stripe",
+    },
   },
   {
-    label: "Móvil",
+    label: { es: "Móvil", en: "Mobile" },
     items: "Flutter, Firebase",
   },
   {
-    label: "IA",
-    items:
-      "Vercel AI SDK, Claude, Gemini, MCP, prompt caching, visión y transcripción",
+    label: { es: "IA", en: "AI" },
+    items: {
+      es: "Vercel AI SDK, Claude, Gemini, MCP, prompt caching, visión y transcripción",
+      en: "Vercel AI SDK, Claude, Gemini, MCP, prompt caching, vision and transcription",
+    },
   },
   {
-    label: "Mensajería",
-    items: "WhatsApp Cloud API, colas con reintentos, tiempo real, FFmpeg",
+    label: { es: "Mensajería", en: "Messaging" },
+    items: {
+      es: "WhatsApp Cloud API, colas con reintentos, tiempo real, FFmpeg",
+      en: "WhatsApp Cloud API, queues with retries, real time, FFmpeg",
+    },
   },
   {
-    label: "Ciencia de datos",
-    items: "Python, pandas, scikit-learn, algoritmos genéticos",
+    label: { es: "Ciencia de datos", en: "Data science" },
+    items: {
+      es: "Python, pandas, scikit-learn, algoritmos genéticos",
+      en: "Python, pandas, scikit-learn, genetic algorithms",
+    },
   },
-] as const;
+];
 
-export function StackStrip() {
+export function StackStrip({ lang }: { lang: Locale }) {
   return (
     <section className="border-t border-border">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <h2 className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.08] font-semibold text-balance">
-          Con qué trabajo
+          {lang === "es" ? "Con qué trabajo" : "What I work with"}
         </h2>
         <dl className="space-y-6">
-          {STACK.map((group) => (
+          {localize<readonly Group[]>(STACK, lang).map((group) => (
             <div
               key={group.label}
               className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-6"

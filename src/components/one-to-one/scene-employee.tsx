@@ -11,18 +11,79 @@ import {
   LifeBuoy,
   type LucideIcon,
 } from "lucide-react";
+import { useLocale } from "@/components/i18n/locale-provider";
+import type { Text } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { AppShell, EASE, MockButton, Tag, Typed } from "./ui";
 
 export const EMPLOYEE_STEPS = [1000, 2300, 1200, 1700, 2300, 3000] as const;
 
 /** Lo que el empleado puede hacer, y el paso en el que se agrega a las instrucciones. */
-const ABILITIES: readonly { label: string; Icon: LucideIcon; from: number }[] = [
-  { label: "Dar seguimiento", Icon: History, from: 0 },
-  { label: "Pedir ayuda", Icon: LifeBuoy, from: 0 },
-  { label: "Enviar foto", Icon: ImageIcon, from: 2 },
-  { label: "Cobrar", Icon: CreditCard, from: 3 },
+const ABILITIES: readonly { label: Text; Icon: LucideIcon; from: number }[] = [
+  {
+    label: { es: "Dar seguimiento", en: "Follow up" },
+    Icon: History,
+    from: 0,
+  },
+  {
+    label: { es: "Pedir ayuda", en: "Ask for help" },
+    Icon: LifeBuoy,
+    from: 0,
+  },
+  {
+    label: { es: "Enviar foto", en: "Send photo" },
+    Icon: ImageIcon,
+    from: 2,
+  },
+  {
+    label: { es: "Cobrar", en: "Take payment" },
+    Icon: CreditCard,
+    from: 3,
+  },
 ];
+
+const TEXT = {
+  es: {
+    title: "Empleados AI",
+    published: "Publicado",
+    draft: "Borrador",
+    publish: "Publicar",
+    instructions: "Instrucciones",
+    rules: [
+      "Eres Ceiba, del equipo de Café Ceibal. Saluda por su nombre y responde en mensajes cortos.",
+      "Si no contestan, retoma la conversación al día siguiente.",
+      "Si hay una queja o no sabes algo, pide ayuda antes de responder.",
+    ],
+    typedPhoto: "Si preguntan por un café, dales el precio y",
+    sendPhoto: "Enviar foto",
+    typedPayment: ". Cuando digan que sí,",
+    takePayment: "Cobrar",
+    area: "Ventas",
+    share: "Conversaciones que atiende",
+    rest: "Las demás las atiende tu equipo.",
+    abilities: "Puede hacer",
+  },
+  en: {
+    title: "AI employees",
+    published: "Published",
+    draft: "Draft",
+    publish: "Publish",
+    instructions: "Instructions",
+    rules: [
+      "You are Ceiba, from the Café Ceibal team. Greet people by name and reply in short messages.",
+      "If they don't answer, pick the conversation back up the next day.",
+      "If there's a complaint or something you don't know, ask for help before replying.",
+    ],
+    typedPhoto: "If they ask about a coffee, give them the price and",
+    sendPhoto: "Send photo",
+    typedPayment: ". When they say yes,",
+    takePayment: "Take payment",
+    area: "Sales",
+    share: "Conversations it handles",
+    rest: "Your team handles the rest.",
+    abilities: "What it can do",
+  },
+};
 
 function Power({ children }: { children: ReactNode }) {
   return (
@@ -38,53 +99,49 @@ function Power({ children }: { children: ReactNode }) {
 }
 
 export function EmployeeScene({ step }: { step: number }) {
+  const lang = useLocale();
+  const t = TEXT[lang];
   const share = step >= 4 ? 50 : 20;
   const published = step >= 5;
 
   return (
     <AppShell
       section="employees"
-      title="Empleados AI"
+      title={t.title}
       actions={
         <>
           <Tag key={String(published)} tone={published ? "ok" : "warn"}>
-            {published ? "Publicado" : "Borrador"}
+            {published ? t.published : t.draft}
           </Tag>
           <MockButton primary pressed={published}>
             {published ? <Check className="size-3.5" /> : null}
-            Publicar
+            {t.publish}
           </MockButton>
         </>
       }
     >
       <div className="grid h-full grid-rows-[1fr_auto] gap-4 overflow-hidden p-4 @2xl:grid-cols-[1fr_17rem] @2xl:grid-rows-1 @2xl:p-5">
         <div className="min-w-0 rounded-lg border border-p-line bg-p-card p-5">
-          <p className="text-sm font-semibold">Instrucciones</p>
+          <p className="text-sm font-semibold">{t.instructions}</p>
           <div className="mt-3 space-y-3.5 text-sm leading-[1.9]">
-            <p>
-              Eres Ceiba, del equipo de Café Ceibal. Saluda por su nombre y
-              responde en mensajes cortos.
-            </p>
-            <p>Si no contestan, retoma la conversación al día siguiente.</p>
-            <p>Si hay una queja o no sabes algo, pide ayuda antes de responder.</p>
+            {t.rules.map((rule) => (
+              <p key={rule}>{rule}</p>
+            ))}
             {step >= 1 ? (
               <p>
-                <Typed
-                  text="Si preguntan por un café, dales el precio y"
-                  seconds={1.7}
-                />
+                <Typed text={t.typedPhoto} seconds={1.7} />
                 {step >= 2 ? (
                   <Power>
                     <ImageIcon className="size-3.5" />
-                    Enviar foto
+                    {t.sendPhoto}
                   </Power>
                 ) : null}
                 {step >= 3 ? (
                   <>
-                    <Typed text=". Cuando digan que sí," seconds={0.7} />
+                    <Typed text={t.typedPayment} seconds={0.7} />
                     <Power>
                       <CreditCard className="size-3.5" />
-                      Cobrar
+                      {t.takePayment}
                     </Power>
                   </>
                 ) : null}
@@ -101,13 +158,13 @@ export function EmployeeScene({ step }: { step: number }) {
               </span>
               <div className="leading-tight">
                 <p className="text-sm font-semibold">Ceiba</p>
-                <p className="mt-0.5 text-xs text-p-muted">Ventas</p>
+                <p className="mt-0.5 text-xs text-p-muted">{t.area}</p>
               </div>
             </div>
           </div>
           <div className="rounded-lg border border-p-line bg-p-card p-4">
             <p className="flex items-baseline justify-between text-sm">
-              Conversaciones que atiende
+              {t.share}
               <motion.span
                 key={share}
                 initial={{ opacity: 0, y: 8 }}
@@ -132,24 +189,24 @@ export function EmployeeScene({ step }: { step: number }) {
               />
             </div>
             <p className="mt-3 text-xs text-p-muted">
-              Las demás las atiende tu equipo.
+              {t.rest}
             </p>
           </div>
           <div className="hidden rounded-lg border border-p-line bg-p-card p-4 @2xl:block">
-            <p className="text-sm font-semibold">Puede hacer</p>
+            <p className="text-sm font-semibold">{t.abilities}</p>
             <ul className="mt-3 space-y-2.5 text-sm">
               {ABILITIES.map(({ label, Icon, from }) => {
                 const on = step >= from;
                 return (
                   <li
-                    key={label}
+                    key={label.es}
                     className={cn(
                       "flex items-center gap-2.5 transition-colors duration-300",
                       on ? "text-p-ink" : "text-p-muted",
                     )}
                   >
                     <Icon className={cn("size-4", on && "text-p-accent")} />
-                    {label}
+                    {label[lang]}
                     {on ? (
                       <motion.span
                         initial={{ scale: 0 }}

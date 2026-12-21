@@ -9,38 +9,57 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
+import { useLocale } from "@/components/i18n/locale-provider";
+import type { Text } from "@/lib/i18n";
 
-const STEPS: readonly { Icon: LucideIcon; title: string; text: string }[] = [
+const STEPS: readonly { Icon: LucideIcon; title: Text; text: Text }[] = [
   {
     Icon: MessageCircle,
-    title: "Llega un mensaje",
-    text: "Un cliente escribe por WhatsApp, a cualquier hora.",
+    title: { es: "Llega un mensaje", en: "A message arrives" },
+    text: {
+      es: "Un cliente escribe por WhatsApp, a cualquier hora.",
+      en: "A customer writes on WhatsApp, at any time of day.",
+    },
   },
   {
     Icon: Brain,
-    title: "Lo entiende",
-    text: "El empleado AI lee toda la conversación y las instrucciones del negocio.",
+    title: { es: "Lo entiende", en: "It understands" },
+    text: {
+      es: "El empleado AI lee toda la conversación y las instrucciones del negocio.",
+      en: "The AI employee reads the whole conversation and the business's instructions.",
+    },
   },
   {
     Icon: Zap,
-    title: "Actúa",
-    text: "Responde, etiqueta, manda archivos, cobra o deja un seguimiento.",
+    title: { es: "Actúa", en: "It acts" },
+    text: {
+      es: "Responde, etiqueta, manda archivos, cobra o deja un seguimiento.",
+      en: "It replies, tags, sends files, takes payments or schedules a follow-up.",
+    },
   },
   {
     Icon: Hand,
-    title: "Pide ayuda si duda",
-    text: "Una persona del equipo decide y la conversación continúa.",
+    title: { es: "Pide ayuda si duda", en: "It asks when unsure" },
+    text: {
+      es: "Una persona del equipo decide y la conversación continúa.",
+      en: "Someone on the team decides, and the conversation goes on.",
+    },
   },
   {
     Icon: ChartNoAxesColumnIncreasing,
-    title: "Mejora",
-    text: "El Manager AI revisa los resultados y propone cómo atender mejor.",
+    title: { es: "Mejora", en: "It improves" },
+    text: {
+      es: "El Manager AI revisa los resultados y propone cómo atender mejor.",
+      en: "The AI Manager reviews the results and suggests how to serve customers better.",
+    },
   },
 ];
 
 const STAGGER = 0.35;
 
 export function HowItWorks() {
+  const lang = useLocale();
+
   return (
     <motion.ol
       initial="oculto"
@@ -49,7 +68,7 @@ export function HowItWorks() {
       className="grid gap-8 md:grid-cols-5 md:gap-5"
     >
       {STEPS.map(({ Icon, title, text }, i) => (
-        <li key={title} className="relative pl-16 md:pl-0">
+        <li key={title.es} className="relative pl-16 md:pl-0">
           {i < STEPS.length - 1 ? (
             <span
               aria-hidden
@@ -96,9 +115,9 @@ export function HowItWorks() {
               },
             }}
           >
-            <p className="font-semibold md:mt-4">{title}</p>
+            <p className="font-semibold md:mt-4">{title[lang]}</p>
             <p className="mt-1.5 text-[15px] leading-relaxed text-pretty text-muted-foreground">
-              {text}
+              {text[lang]}
             </p>
           </motion.div>
         </li>

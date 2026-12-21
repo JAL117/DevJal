@@ -2,9 +2,16 @@
 
 import { motion } from "framer-motion";
 import { Award } from "lucide-react";
-import { certifications } from "@/data/experience";
+import { useLocale } from "@/components/i18n/locale-provider";
+import { certifications, type Certification } from "@/data/experience";
+import { localize } from "@/lib/i18n";
 
 export function Certifications() {
+  const items = localize<readonly Certification[]>(
+    certifications,
+    useLocale(),
+  );
+
   return (
     <motion.ul
       className="grid gap-3 sm:grid-cols-2"
@@ -13,7 +20,7 @@ export function Certifications() {
       viewport={{ once: true, amount: 0.25 }}
       variants={{ visible: { transition: { staggerChildren: 0.07 } } }}
     >
-      {certifications.map((item) => (
+      {items.map((item) => (
         <motion.li
           key={item.name}
           variants={{
