@@ -9,6 +9,8 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { Pause, Play } from "lucide-react";
+import { useLocale } from "@/components/i18n/locale-provider";
+import type { Text } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { CAMPAIGN_STEPS, CampaignScene } from "./scene-campaign";
 import { EMPLOYEE_STEPS, EmployeeScene } from "./scene-employee";
@@ -18,8 +20,8 @@ import { SALE_STEPS, SaleScene } from "./scene-sale";
 
 type Scene = {
   id: string;
-  title: string;
-  summary: string;
+  title: Text;
+  summary: Text;
   steps: readonly number[];
   Component: ComponentType<{ step: number }>;
 };
@@ -27,47 +29,74 @@ type Scene = {
 const SCENES: readonly Scene[] = [
   {
     id: "venta",
-    title: "Vende por WhatsApp",
-    summary:
-      "Una clienta pregunta, el empleado AI responde, cobra y confirma. En el tablero, la conversación avanza sola de columna.",
+    title: { es: "Vende por WhatsApp", en: "Sells on WhatsApp" },
+    summary: {
+      es: "Una clienta pregunta, el empleado AI responde, cobra y confirma. En el tablero, la conversación avanza sola de columna.",
+      en: "A customer asks, and the AI employee answers, takes the payment and confirms it. On the board, the conversation moves from column to column by itself.",
+    },
     steps: SALE_STEPS,
     Component: SaleScene,
   },
   {
     id: "ayuda",
-    title: "Pide ayuda",
-    summary:
-      "Cuando no sabe qué responder, le pregunta a una persona. Con una indicación corta, redacta la respuesta y sigue.",
+    title: { es: "Pide ayuda", en: "Asks for help" },
+    summary: {
+      es: "Cuando no sabe qué responder, le pregunta a una persona. Con una indicación corta, redacta la respuesta y sigue.",
+      en: "When it doesn't know what to say, it asks a person. With one short hint, it writes the reply and carries on.",
+    },
     steps: HELP_STEPS,
     Component: HelpScene,
   },
   {
     id: "manager",
-    title: "Manager AI",
-    summary:
-      "Un chat que revisa las conversaciones, explica qué pasa en el negocio y propone cambios. La persona decide si se aplican.",
+    title: { es: "Manager AI", en: "AI Manager" },
+    summary: {
+      es: "Un chat que revisa las conversaciones, explica qué pasa en el negocio y propone cambios. La persona decide si se aplican.",
+      en: "A chat that reviews conversations, explains what is happening in the business and suggests changes. A person decides whether to apply them.",
+    },
     steps: MANAGER_STEPS,
     Component: ManagerScene,
   },
   {
     id: "empleado",
-    title: "Se configura escribiendo",
-    summary:
-      "Las instrucciones van en lenguaje natural y ahí mismo se indica qué puede hacer. El negocio elige cuántas conversaciones le pasa.",
+    title: { es: "Se configura escribiendo", en: "Set up by writing" },
+    summary: {
+      es: "Las instrucciones van en lenguaje natural y ahí mismo se indica qué puede hacer. El negocio elige cuántas conversaciones le pasa.",
+      en: "Instructions are written in plain language, and what it can do is set right there. The business chooses how many conversations to give it.",
+    },
     steps: EMPLOYEE_STEPS,
     Component: EmployeeScene,
   },
   {
     id: "campana",
-    title: "Campañas",
-    summary:
-      "Un mensaje llega a muchos clientes, la IA atiende a quienes responden y las ventas se reportan a los anuncios.",
+    title: { es: "Campañas", en: "Campaigns" },
+    summary: {
+      es: "Un mensaje llega a muchos clientes, la IA atiende a quienes responden y las ventas se reportan a los anuncios.",
+      en: "One message reaches many customers, the AI helps those who reply, and the sales are reported back to the ads.",
+    },
     steps: CAMPAIGN_STEPS,
     Component: CampaignScene,
   },
 ];
 
+const TEXT = {
+  es: {
+    label: "Mock-up animado de 1 to 1 AI.",
+    play: "Reanudar la animación",
+    pause: "Pausar la animación",
+    note: "Mock-up hecho para este portafolio. No es el producto real: el negocio, los clientes y las cifras son inventados.",
+  },
+  en: {
+    label: "Animated mock-up of 1 to 1 AI.",
+    play: "Resume the animation",
+    pause: "Pause the animation",
+    note: "Mock-up made for this portfolio. It isn't the real product: the business, the customers and the figures are made up.",
+  },
+};
+
 export function ProductDemo() {
+  const lang = useLocale();
+  const t = TEXT[lang];
   const rootRef = useRef<HTMLDivElement>(null);
   const inView = useInView(rootRef, { amount: 0.35 });
   const reduced = useReducedMotion() ?? false;
@@ -96,7 +125,7 @@ export function ProductDemo() {
     <div ref={rootRef}>
       <div
         role="img"
-        aria-label={`Mock-up animado de 1 to 1 AI. ${current.title}: ${current.summary}`}
+        aria-label={`${t.label} ${current.title[lang]}: ${current.summary[lang]}`}
         className="@container relative h-[35rem] overflow-hidden rounded-2xl border border-p-line bg-p-bg text-p-ink shadow-2xl shadow-brand/20 select-none sm:h-[37rem]"
       >
         <LayoutGroup id="demo">
@@ -134,7 +163,7 @@ export function ProductDemo() {
                     : "border-border bg-card text-muted-foreground hover:bg-accent hover:text-foreground",
                 )}
               >
-                {item.title}
+                {item.title[lang]}
                 <motion.span
                   aria-hidden
                   className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand"
@@ -149,7 +178,7 @@ export function ProductDemo() {
         {reduced ? null : (
           <button
             type="button"
-            aria-label={paused ? "Reanudar la animación" : "Pausar la animación"}
+            aria-label={paused ? t.play : t.pause}
             onClick={() => setPaused((value) => !value)}
             className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl border border-border bg-card transition-colors hover:bg-accent"
           >
@@ -162,11 +191,10 @@ export function ProductDemo() {
         )}
       </div>
       <p className="mt-4 min-h-14 max-w-[70ch] text-lg leading-relaxed text-pretty">
-        {current.summary}
+        {current.summary[lang]}
       </p>
       <p className="mt-2 text-sm text-muted-foreground">
-        Mock-up hecho para este portafolio. No es el producto real: el negocio,
-        los clientes y las cifras son inventados.
+        {t.note}
       </p>
     </div>
   );

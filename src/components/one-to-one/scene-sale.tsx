@@ -9,6 +9,8 @@ import {
   Link2,
   MessageSquarePlus,
 } from "lucide-react";
+import { useLocale } from "@/components/i18n/locale-provider";
+import { localize, type Locale, type Localizable } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import {
   AppShell,
@@ -36,93 +38,149 @@ type Card = {
   active?: boolean;
 };
 
-const COLUMNS = ["Nuevos", "Por pagar", "Pagados"] as const;
+const TEXT = {
+  es: {
+    title: "Conversaciones",
+    inbox: "Ventas",
+    newChat: "Nueva conversación",
+    columns: ["Nuevos", "Por pagar", "Pagados"],
+    byAi: "Atendido por IA",
+    asks: "Hola, ¿cuánto cuesta el kilo de café?",
+    price:
+      "¡Hola, Ana! El kilo está en $380 y el envío es gratis en tu ciudad. ¿Te aparto uno?",
+    pricePreview: "El kilo está en $380 y el envío es gratis…",
+    accepts: "Sí, por favor. ¿Cómo pago?",
+    link: "Link de pago, $380",
+    linkText: "Aquí lo puedes pagar.",
+    paid: "Pago confirmado, $380",
+    done: "¡Listo, Ana! Tu pago quedó confirmado. Hoy sale tu pedido.",
+    donePreview: "¡Listo, Ana! Tu pago quedó confirmado",
+    now: "ahora",
+    interested: "Interesada",
+    sale: "Venta",
+  },
+  en: {
+    title: "Conversations",
+    inbox: "Sales",
+    newChat: "New conversation",
+    columns: ["New", "To pay", "Paid"],
+    byAi: "Handled by AI",
+    asks: "Hi, how much is a kilo of coffee?",
+    price:
+      "Hi, Ana! A kilo is $22, and shipping is free in your city. Shall I set one aside for you?",
+    pricePreview: "A kilo is $22, and shipping is free…",
+    accepts: "Yes, please. How do I pay?",
+    link: "Payment link, $22",
+    linkText: "You can pay here.",
+    paid: "Payment confirmed, $22",
+    done: "All set, Ana! Your payment is confirmed. Your order ships today.",
+    donePreview: "All set, Ana! Your payment is confirmed",
+    now: "now",
+    interested: "Interested",
+    sale: "Sale",
+  },
+};
 
-const OTHERS: readonly (readonly Card[])[] = [
+type Columns = readonly (readonly Card[])[];
+
+const OTHERS: Localizable<Columns> = [
   [
     {
       name: "Luis Cano",
-      preview: "¿Hacen envíos a otro estado?",
+      preview: {
+        es: "¿Hacen envíos a otro estado?",
+        en: "Do you ship to other states?",
+      },
       time: "4 min",
-      tags: [{ label: "Envíos", tone: "neutral" }],
+      tags: [{ label: { es: "Envíos", en: "Shipping" }, tone: "neutral" }],
       pending: true,
     },
     {
       name: "Irene Paz",
-      preview: "Nota de voz, 0:12",
+      preview: { es: "Nota de voz, 0:12", en: "Voice note, 0:12" },
       time: "9 min",
-      tags: [{ label: "Interesada", tone: "blue" }],
+      tags: [{ label: { es: "Interesada", en: "Interested" }, tone: "blue" }],
     },
     {
       name: "Hugo Rey",
-      preview: "¿Tienen descafeinado?",
+      preview: { es: "¿Tienen descafeinado?", en: "Do you have decaf?" },
       time: "15 min",
-      tags: [{ label: "Interesado", tone: "blue" }],
+      tags: [{ label: { es: "Interesado", en: "Interested" }, tone: "blue" }],
     },
   ],
   [
     {
       name: "Marta Solís",
-      preview: "Al rato lo pago, gracias",
+      preview: { es: "Al rato lo pago, gracias", en: "I'll pay later, thanks" },
       time: "22 min",
-      tags: [{ label: "Seguimiento", tone: "warn" }],
+      tags: [{ label: { es: "Seguimiento", en: "Follow-up" }, tone: "warn" }],
     },
     {
       name: "Raúl Ibarra",
-      preview: "Link de pago, $760",
+      preview: { es: "Link de pago, $760", en: "Payment link, $44" },
       time: "40 min",
-      tags: [{ label: "Interesado", tone: "blue" }],
+      tags: [{ label: { es: "Interesado", en: "Interested" }, tone: "blue" }],
     },
   ],
   [
     {
       name: "Pedro Nava",
-      preview: "Ya me llegó, está buenísimo",
+      preview: {
+        es: "Ya me llegó, está buenísimo",
+        en: "It arrived, it's delicious",
+      },
       time: "1 h",
-      tags: [{ label: "Venta", tone: "ok" }],
+      tags: [{ label: { es: "Venta", en: "Sale" }, tone: "ok" }],
     },
     {
       name: "Sofía Prado",
-      preview: "Gracias, quedo al pendiente",
+      preview: {
+        es: "Gracias, quedo al pendiente",
+        en: "Thanks, I'll keep an eye out",
+      },
       time: "2 h",
-      tags: [{ label: "Venta", tone: "ok" }],
+      tags: [{ label: { es: "Venta", en: "Sale" }, tone: "ok" }],
     },
     {
       name: "Diego Mora",
-      preview: "Tu pedido ya va en camino",
+      preview: {
+        es: "Tu pedido ya va en camino",
+        en: "Your order is on its way",
+      },
       time: "3 h",
-      tags: [{ label: "Venta", tone: "ok" }],
+      tags: [{ label: { es: "Venta", en: "Sale" }, tone: "ok" }],
     },
   ],
 ];
 
-function ana(step: number): Card {
+function ana(step: number, lang: Locale): Card {
+  const t = TEXT[lang];
   if (step >= 9)
     return {
       name: "Ana Robles",
-      preview: "¡Listo, Ana! Tu pago quedó confirmado",
-      time: "ahora",
-      tags: [{ label: "Venta", tone: "ok" }],
+      preview: t.donePreview,
+      time: t.now,
+      tags: [{ label: t.sale, tone: "ok" }],
       active: true,
     };
   if (step >= 7)
     return {
       name: "Ana Robles",
-      preview: "Link de pago, $380",
-      time: "ahora",
-      tags: [{ label: "Interesada", tone: "blue" }],
+      preview: t.link,
+      time: t.now,
+      tags: [{ label: t.interested, tone: "blue" }],
       active: true,
     };
   return {
     name: "Ana Robles",
     preview:
       step >= 5
-        ? "Sí, por favor. ¿Cómo pago?"
+        ? t.accepts
         : step >= 4
-          ? "El kilo está en $380 y el envío es gratis…"
-          : "Hola, ¿cuánto cuesta el kilo de café?",
-    time: "ahora",
-    tags: step >= 4 ? [{ label: "Interesada", tone: "blue" }] : [],
+          ? t.pricePreview
+          : t.asks,
+    time: t.now,
+    tags: step >= 4 ? [{ label: t.interested, tone: "blue" }] : [],
     pending: step < 4,
     unread: step < 4 ? 1 : undefined,
     active: step >= 2,
@@ -177,23 +235,26 @@ function ConversationCard({ card }: { card: Card }) {
 const columnOf = (step: number) => (step >= 9 ? 2 : step >= 7 ? 1 : 0);
 
 export function SaleScene({ step }: { step: number }) {
+  const lang = useLocale();
+  const t = TEXT[lang];
+  const others = localize<Columns>(OTHERS, lang);
   const column = columnOf(step);
 
   return (
     <AppShell
       section="messages"
-      title="Conversaciones"
+      title={t.title}
       actions={
         <>
           <span className="hidden @3xl:inline-flex">
             <MockButton>
               <Inbox className="size-3.5" />
-              Ventas
+              {t.inbox}
             </MockButton>
           </span>
           <MockButton primary>
             <MessageSquarePlus className="size-3.5" />
-            <span className="hidden @lg:inline">Nueva conversación</span>
+            <span className="hidden @lg:inline">{t.newChat}</span>
           </MockButton>
         </>
       }
@@ -201,19 +262,19 @@ export function SaleScene({ step }: { step: number }) {
       <div className="flex h-full">
         <LayoutGroup id="tablero">
           <div className="hidden min-w-0 flex-1 grid-cols-3 gap-3 p-3 @3xl:grid">
-            {COLUMNS.map((title, i) => (
+            {t.columns.map((title, i) => (
               <div key={title} className="flex min-w-0 flex-col">
                 <p className="flex items-center justify-between px-1 pb-2.5 text-xs font-medium">
                   {title}
                   <span className="text-p-muted tabular-nums">
-                    {OTHERS[i].length + (step >= 1 && column === i ? 1 : 0)}
+                    {others[i].length + (step >= 1 && column === i ? 1 : 0)}
                   </span>
                 </p>
                 <div className="space-y-2">
                   {step >= 1 && column === i ? (
-                    <ConversationCard card={ana(step)} />
+                    <ConversationCard card={ana(step, lang)} />
                   ) : null}
-                  {OTHERS[i].map((card) => (
+                  {others[i].map((card) => (
                     <ConversationCard key={card.name} card={card} />
                   ))}
                 </div>
@@ -229,7 +290,7 @@ export function SaleScene({ step }: { step: number }) {
               <p className="truncate text-sm font-medium">Ana Robles</p>
               <p className="mt-0.5 flex items-center gap-1 text-xs text-p-muted">
                 <Bot className="size-3 text-p-accent" />
-                Atendido por IA
+                {t.byAi}
               </p>
             </div>
             {/* En pantallas chicas no cabe el tablero: aquí se ve en qué columna va. */}
@@ -238,34 +299,29 @@ export function SaleScene({ step }: { step: number }) {
                 key={column}
                 tone={column === 2 ? "ok" : column === 1 ? "warn" : "blue"}
               >
-                {COLUMNS[column]}
+                {t.columns[column]}
               </Tag>
             </span>
           </div>
           <div className="flex min-h-0 flex-1 flex-col justify-end gap-2.5 overflow-hidden p-4">
             {step >= 2 ? (
-              <Bubble from="client">
-                Hola, ¿cuánto cuesta el kilo de café?
-              </Bubble>
+              <Bubble from="client">{t.asks}</Bubble>
             ) : null}
             {step === 3 ? <TypingBubble from="ai" /> : null}
             {step >= 4 ? (
-              <Bubble from="ai">
-                ¡Hola, Ana! El kilo está en $380 y el envío es gratis en tu
-                ciudad. ¿Te aparto uno?
-              </Bubble>
+              <Bubble from="ai">{t.price}</Bubble>
             ) : null}
             {step >= 5 ? (
-              <Bubble from="client">Sí, por favor. ¿Cómo pago?</Bubble>
+              <Bubble from="client">{t.accepts}</Bubble>
             ) : null}
             {step === 6 ? <TypingBubble from="ai" /> : null}
             {step >= 7 ? (
               <Bubble from="ai">
                 <span className="flex items-center gap-2 rounded-md bg-black/15 px-2.5 py-2 font-medium">
                   <Link2 className="size-4 shrink-0" />
-                  Link de pago, $380
+                  {t.link}
                 </span>
-                <span className="mt-2 block">Aquí lo puedes pagar.</span>
+                <span className="mt-2 block">{t.linkText}</span>
               </Bubble>
             ) : null}
             {step >= 8 ? (
@@ -276,13 +332,11 @@ export function SaleScene({ step }: { step: number }) {
                 className="mx-auto flex items-center gap-1.5 rounded-full bg-p-ok-soft px-3 py-1 text-xs font-medium text-p-ok"
               >
                 <CircleCheck className="size-3.5" />
-                Pago confirmado, $380
+                {t.paid}
               </motion.p>
             ) : null}
             {step >= 9 ? (
-              <Bubble from="ai">
-                ¡Listo, Ana! Tu pago quedó confirmado. Hoy sale tu pedido.
-              </Bubble>
+              <Bubble from="ai">{t.done}</Bubble>
             ) : null}
           </div>
         </div>

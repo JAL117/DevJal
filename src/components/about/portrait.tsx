@@ -1,7 +1,13 @@
 import Image from "next/image";
+import type { Locale } from "@/lib/i18n";
+
+const ALT = {
+  es: "José Alberto Morales, con lentes y sudadera azul, sonriendo de noche.",
+  en: "José Alberto Morales, wearing glasses and a blue hoodie, smiling at night.",
+};
 
 /** El retrato se descubre de abajo hacia arriba mientras el marco se dibuja detrás. */
-export function Portrait() {
+export function Portrait({ lang }: { lang: Locale }) {
   return (
     <div className="group relative mx-auto w-full max-w-72 sm:max-w-sm lg:mr-0">
       <svg
@@ -31,7 +37,7 @@ export function Portrait() {
           src="/jose-alberto/retrato.jpg"
           width={844}
           height={1055}
-          alt="José Alberto Morales, con lentes y sudadera azul, sonriendo de noche."
+          alt={ALT[lang]}
           sizes="(min-width: 640px) 384px, 288px"
           loading="eager"
           fetchPriority="high"

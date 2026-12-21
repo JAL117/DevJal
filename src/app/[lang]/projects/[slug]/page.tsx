@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import {
-  getAllProjectSlugs,
-  getProjectBySlug,
-  projects,
-} from "@/data/projects";
+import { getProjectBySlug, getProjects } from "@/data/projects";
 import { HowItWorks } from "@/components/one-to-one/how-it-works";
 import { ProductDemo } from "@/components/one-to-one/product-demo";
 import { FadeIn } from "@/components/motion/fade-in";
@@ -15,9 +11,32 @@ import {
   PROJECTS_NOTE,
   galleryItems,
 } from "@/components/projects/view-content";
+import { DEFAULT_LOCALE, localeAlternates, localeHref } from "@/lib/i18n";
+import { readLocale } from "@/lib/locale-params";
 
 type RouteParams = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ lang: string; slug: string }>;
+};
+
+const TEXT = {
+  es: {
+    all: "Todos los proyectos",
+    year: "Año",
+    role: "Rol",
+    stack: "Tecnologías",
+    code: "Ver el código en GitHub",
+    howItWorks: "Cómo funciona",
+    next: "Siguiente proyecto",
+  },
+  en: {
+    all: "All projects",
+    year: "Year",
+    role: "Role",
+    stack: "Technologies",
+    code: "See the code on GitHub",
+    howItWorks: "How it works",
+    next: "Next project",
+  },
 };
 
 /** Lo que va entre comillas invertidas en los textos se muestra como código. */
@@ -37,43 +56,51 @@ function withInlineCode(text: string) {
 }
 
 export function generateStaticParams() {
-  return getAllProjectSlugs().map((slug) => ({ slug }));
+  return getProjects(DEFAULT_LOCALE).map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: RouteParams): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: RouteParams,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
+  const lang = await readLocale(params);
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
-  if (!project) return { title: "Proyecto no encontrado" };
+  const project = getProjectBySlug(slug, lang);
+  if (!project) notFound();
+  const { openGraph } = await parent;
   return {
     title: project.title,
     description: project.summary,
+    alternates: localeAlternates(`/projects/${slug}`, lang),
     openGraph: {
       title: project.title,
       description: project.summary,
       type: "article",
+      // Al definir `openGraph` se pierde la imagen del sitio: se vuelve a poner.
+      images: openGraph?.images,
     },
   };
 }
 
 export default async function ProjectPage({ params }: RouteParams) {
+  const lang = await readLocale(params);
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = getProjectBySlug(slug, lang);
   if (!project) notFound();
 
+  const t = TEXT[lang];
+  const projects = getProjects(lang);
   const currentIndex = projects.findIndex((p) => p.slug === project.slug);
   const nextProject = projects[(currentIndex + 1) % projects.length];
-
 
   return (
     <article className="mx-auto max-w-6xl px-5 pt-10 pb-20 sm:px-6 sm:pt-14 sm:pb-28">
       <Link
-        href="/projects"
+        href={localeHref("/projects", lang)}
         className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
       >
         <ArrowLeft className="size-4" aria-hidden />
-        Todos los proyectos
+        {t.all}
       </Link>
 
       <header className="mt-10">
@@ -88,10 +115,10 @@ export default async function ProjectPage({ params }: RouteParams) {
 
       <dl className="mt-12 grid gap-x-10 gap-y-6 border-y border-border py-7 sm:grid-cols-2 lg:grid-cols-3">
         {[
-          { label: "Año", value: project.year },
-          { label: "Rol", value: project.role },
+          { label: t.year, value: project.year },
+          { label: t.role, value: project.role },
           ...(project.highlights ?? []),
-          { label: "Tecnologías", value: project.stack.join(", ") },
+          { label: t.stack, value: project.stack.join(", ") },
         ].map((item) => (
           <div key={item.label}>
             <dt className="text-[15px] text-muted-foreground">{item.label}</dt>
@@ -107,7 +134,7 @@ export default async function ProjectPage({ params }: RouteParams) {
           rel="noopener noreferrer"
           className="mt-7 inline-flex h-12 items-center rounded-xl border border-border bg-card px-5 font-medium transition-colors hover:bg-accent"
         >
-          Ver el código en GitHub
+          {t.code}
         </a>
       ) : null}
 
@@ -118,7 +145,7 @@ export default async function ProjectPage({ params }: RouteParams) {
           </div>
           <section className="mt-20 sm:mt-28">
             <h2 className="text-[clamp(1.6rem,3vw,2.25rem)] leading-[1.12] font-semibold">
-              Cómo funciona
+              {t.howItWorks}
             </h2>
             <div className="mt-10">
               <HowItWorks />
@@ -135,7 +162,7 @@ export default async function ProjectPage({ params }: RouteParams) {
             items={galleryItems(project.views)}
           />
           <p className="mt-8 text-sm text-muted-foreground">
-            {PROJECTS_NOTE} {project.viewsNote}
+            {PROJECTS_NOTE[lang]} {project.viewsNote}
           </p>
         </div>
       ) : null}
@@ -160,10 +187,10 @@ export default async function ProjectPage({ params }: RouteParams) {
       </div>
 
       <Link
-        href={`/projects/${nextProject.slug}`}
+        href={localeHref(`/projects/${nextProject.slug}`, lang)}
         className="group mt-20 block border-t border-border pt-8 sm:mt-28"
       >
-        <span className="text-muted-foreground">Siguiente proyecto</span>
+        <span className="text-muted-foreground">{t.next}</span>
         <span className="mt-1 block text-2xl font-semibold underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-electric sm:text-3xl">
           {nextProject.title}
         </span>

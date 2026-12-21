@@ -1,13 +1,16 @@
 import Link from "next/link";
 import type { Project } from "@/data/projects";
 import { FadeIn } from "@/components/motion/fade-in";
+import { localeHref, type Locale } from "@/lib/i18n";
 import { ProjectGallery } from "./project-gallery";
 import { galleryItems } from "./view-content";
 
 export function ProjectShowcase({
   projects,
+  lang,
 }: {
   projects: readonly Project[];
+  lang: Locale;
 }) {
   return (
     <ul className="space-y-16 sm:space-y-20">
@@ -25,10 +28,10 @@ export function ProjectShowcase({
                 {project.summary}
               </p>
               <Link
-                href={`/projects/${project.slug}`}
+                href={localeHref(`/projects/${project.slug}`, lang)}
                 className="inline-flex h-11 w-fit items-center rounded-xl border border-border bg-card px-4 font-medium transition-colors hover:border-brand hover:bg-accent"
               >
-                Ver el proyecto
+                {lang === "es" ? "Ver el proyecto" : "See the project"}
                 <span className="sr-only">: {project.title}</span>
               </Link>
             </div>
