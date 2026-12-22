@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import type { Project } from "@/data/projects";
-import { FadeIn } from "@/components/motion/fade-in";
 import { localeHref, type Locale } from "@/lib/i18n";
 import { ProjectGallery } from "./project-gallery";
 import { galleryItems } from "./view-content";
@@ -16,13 +16,16 @@ export function ProjectShowcase({
     <ul className="space-y-16 sm:space-y-20">
       {projects.map((project) => (
         <li key={project.slug}>
-          <FadeIn y={24}>
+          <div>
             <div className="grid gap-4 lg:grid-cols-[1fr_1.3fr_auto] lg:items-end lg:gap-12">
               <div>
                 <p className="text-muted-foreground tabular-nums">
                   {project.year}
                 </p>
-                <h3 className="mt-1 text-3xl font-semibold">{project.title}</h3>
+                {/* El título viaja hasta el encabezado de su página. */}
+                <ViewTransition name={`proyecto-${project.slug}`}>
+                  <h3 className="mt-1 text-3xl font-semibold">{project.title}</h3>
+                </ViewTransition>
               </div>
               <p className="max-w-[58ch] leading-relaxed text-pretty text-muted-foreground">
                 {project.summary}
@@ -35,7 +38,7 @@ export function ProjectShowcase({
                 <span className="sr-only">: {project.title}</span>
               </Link>
             </div>
-          </FadeIn>
+          </div>
           {project.views ? (
             <div className="mt-3">
               <ProjectGallery

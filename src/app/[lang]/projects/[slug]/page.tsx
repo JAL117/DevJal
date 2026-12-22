@@ -1,11 +1,11 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { ArrowLeft } from "lucide-react";
 import { getProjectBySlug, getProjects } from "@/data/projects";
 import { HowItWorks } from "@/components/one-to-one/how-it-works";
 import { ProductDemo } from "@/components/one-to-one/product-demo";
-import { FadeIn } from "@/components/motion/fade-in";
 import { ProjectGallery } from "@/components/projects/project-gallery";
 import {
   PROJECTS_NOTE,
@@ -97,14 +97,19 @@ export default async function ProjectPage({ params }: RouteParams) {
     <article className="mx-auto max-w-6xl px-5 pt-10 pb-20 sm:px-6 sm:pt-14 sm:pb-28">
       <Link
         href={localeHref("/projects", lang)}
-        className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+        className="group inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
       >
-        <ArrowLeft className="size-4" aria-hidden />
+        <ArrowLeft
+          className="size-4 transition-transform duration-200 group-hover:-translate-x-1"
+          aria-hidden
+        />
         {t.all}
       </Link>
 
       <header className="mt-10">
-        <p className="text-lg font-semibold text-brand">{project.title}</p>
+        <ViewTransition name={`proyecto-${project.slug}`}>
+          <p className="text-lg font-semibold text-brand">{project.title}</p>
+        </ViewTransition>
         <h1 className="mt-3 max-w-[24ch] text-[clamp(2.1rem,5vw,3.75rem)] leading-[1.05] font-semibold text-balance">
           {project.hero.headline}
         </h1>
@@ -170,7 +175,7 @@ export default async function ProjectPage({ params }: RouteParams) {
       <div className="mt-16 space-y-20 sm:mt-20 sm:space-y-28">
         {project.sections.map((section) => (
           <section key={section.title}>
-            <FadeIn y={24}>
+            <div>
               <div className="grid gap-5 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
                 <h2 className="text-[clamp(1.6rem,3vw,2.25rem)] leading-[1.12] font-semibold text-balance">
                   {section.title}
@@ -181,7 +186,7 @@ export default async function ProjectPage({ params }: RouteParams) {
                   ))}
                 </div>
               </div>
-            </FadeIn>
+            </div>
           </section>
         ))}
       </div>

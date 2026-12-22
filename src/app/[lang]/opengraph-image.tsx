@@ -7,8 +7,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const TEXT = {
-  es: { headline: "Convierto ideas en software útil.", place: "en" },
-  en: { headline: "I turn ideas into useful software.", place: "in" },
+  es: { headline: "Construyo productos con IA de punta a punta.", place: "en" },
+  en: { headline: "I build AI products end to end.", place: "in" },
 };
 
 export default async function OpenGraphImage({ params }: LocaleParams) {

@@ -11,10 +11,22 @@ import {
   useTransform,
   type AnimationPlaybackControls,
 } from "framer-motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Bot,
+  ChartColumn,
+  Coffee,
+  GraduationCap,
+  Laptop,
+  Pill,
+  ShieldCheck,
+  Wallet,
+  type LucideIcon,
+} from "lucide-react";
 import { FadeIn } from "@/components/motion/fade-in";
 import { useLocale } from "@/components/i18n/locale-provider";
-import { journey, type Stop } from "@/data/journey";
+import { journey, type Stop, type StopIcon } from "@/data/journey";
 import { localeHref, localize } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -76,6 +88,36 @@ const TEXT = {
     next: "Next stop",
   },
 };
+
+const ICONS: Record<StopIcon, LucideIcon> = {
+  graduation: GraduationCap,
+  laptop: Laptop,
+  pill: Pill,
+  coffee: Coffee,
+  shield: ShieldCheck,
+  chart: ChartColumn,
+  wallet: Wallet,
+  bot: Bot,
+};
+
+/** El ícono de la parada, del mismo color que su punto en la línea. */
+function StopBadge({ stop, size }: { stop: Stop; size: "md" | "lg" }) {
+  const Icon = ICONS[stop.icon];
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "grid shrink-0 place-items-center",
+        size === "lg" ? "size-10 rounded-xl" : "size-8 rounded-lg",
+        isProject(stop)
+          ? "bg-brand-muted text-brand"
+          : "bg-electric/15 text-electric",
+      )}
+    >
+      <Icon className={size === "lg" ? "size-5" : "size-4"} />
+    </span>
+  );
+}
 
 function useStops() {
   return localize<readonly Stop[]>(journey, useLocale());
@@ -249,7 +291,10 @@ function WidePath() {
                 <p className="mt-1 text-muted-foreground">{stop.period}</p>
               </div>
               <div>
-                <h3 className="text-2xl font-semibold">{stop.name}</h3>
+                <h3 className="flex items-center gap-3 text-2xl font-semibold">
+                  <StopBadge stop={stop} size="lg" />
+                  {stop.name}
+                </h3>
                 <p className="mt-2 max-w-[58ch] text-lg leading-relaxed text-pretty text-muted-foreground">
                   {stop.detail}
                 </p>
@@ -264,18 +309,24 @@ function WidePath() {
             aria-label={t.previous}
             disabled={selected === 0}
             onClick={() => goTo(selected - 1)}
-            className="grid size-11 cursor-pointer place-items-center rounded-xl border border-border transition-colors hover:bg-accent disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
+            className="group grid size-11 cursor-pointer place-items-center rounded-xl border border-border transition-colors hover:bg-accent disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
           >
-            <ArrowLeft className="size-5" aria-hidden />
+            <ArrowLeft
+              className="size-5 transition-transform duration-200 group-enabled:group-hover:-translate-x-0.5"
+              aria-hidden
+            />
           </button>
           <button
             type="button"
             aria-label={t.next}
             disabled={selected === journey.length - 1}
             onClick={() => goTo(selected + 1)}
-            className="grid size-11 cursor-pointer place-items-center rounded-xl border border-border transition-colors hover:bg-accent disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
+            className="group grid size-11 cursor-pointer place-items-center rounded-xl border border-border transition-colors hover:bg-accent disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
           >
-            <ArrowRight className="size-5" aria-hidden />
+            <ArrowRight
+              className="size-5 transition-transform duration-200 group-enabled:group-hover:translate-x-0.5"
+              aria-hidden
+            />
           </button>
         </div>
       </div>
@@ -331,7 +382,10 @@ function TallPath() {
               {/* En inglés los meses van con mayúscula. */}
               {lang === "es" ? stop.period.toLowerCase() : stop.period}
             </p>
-            <h3 className="mt-0.5 text-xl font-semibold">{stop.name}</h3>
+            <h3 className="mt-1 flex items-center gap-2.5 text-xl font-semibold">
+              <StopBadge stop={stop} size="md" />
+              {stop.name}
+            </h3>
             <p className="mt-1.5 leading-relaxed text-pretty text-muted-foreground">
               {stop.detail}
             </p>

@@ -289,6 +289,20 @@
   }
 }
 
+/* El resplandor morado y azul que va detrás del retrato de la portada. */
+.brillo-retrato {
+  background:
+    radial-gradient(closest-side at 38% 42%, color-mix(in oklab, var(--brand) 70%, transparent), transparent),
+    radial-gradient(closest-side at 68% 72%, color-mix(in oklab, var(--electric) 60%, transparent), transparent);
+  filter: blur(36px);
+  opacity: 0.7;
+}
+
+/* Sobre el fondo oscuro el brillo se pierde: va completo. */
+.dark .brillo-retrato {
+  opacity: 1;
+}
+
 @keyframes retrato {
   from {
     clip-path: inset(100% 0 0 0 round 1.75rem);
@@ -383,6 +397,27 @@
 .captura {
   content-visibility: auto;
   overflow-clip-margin: 1.5rem;
+}
+
+/* Paleta de comandos (⌘K) */
+.paleta::backdrop {
+  background: color-mix(in oklab, var(--background) 70%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+/* Transiciones entre páginas: el título de un proyecto viaja de la lista a su página. */
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }
 
 /* Visor de capturas */
