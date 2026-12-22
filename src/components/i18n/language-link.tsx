@@ -16,7 +16,8 @@ export const OTHER_LANGUAGE = {
   en: { locale: "es", short: "ES", label: "Ver en español" },
 } as const;
 
-function remember(locale: Locale) {
+/** Guarda el idioma elegido, para que la detección no lo cambie después. */
+export function rememberLocale(locale: Locale) {
   document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax`;
 }
 
@@ -39,7 +40,7 @@ export function LanguageLink({
       href={localeHref(path, locale)}
       hrefLang={locale}
       lang={locale}
-      onClick={() => remember(locale)}
+      onClick={() => rememberLocale(locale)}
       className={className}
     >
       {children}

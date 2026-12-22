@@ -264,18 +264,24 @@ function WidePath() {
             aria-label={t.previous}
             disabled={selected === 0}
             onClick={() => goTo(selected - 1)}
-            className="grid size-11 cursor-pointer place-items-center rounded-xl border border-border transition-colors hover:bg-accent disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
+            className="group grid size-11 cursor-pointer place-items-center rounded-xl border border-border transition-colors hover:bg-accent disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
           >
-            <ArrowLeft className="size-5" aria-hidden />
+            <ArrowLeft
+              className="size-5 transition-transform duration-200 group-enabled:group-hover:-translate-x-0.5"
+              aria-hidden
+            />
           </button>
           <button
             type="button"
             aria-label={t.next}
             disabled={selected === journey.length - 1}
             onClick={() => goTo(selected + 1)}
-            className="grid size-11 cursor-pointer place-items-center rounded-xl border border-border transition-colors hover:bg-accent disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
+            className="group grid size-11 cursor-pointer place-items-center rounded-xl border border-border transition-colors hover:bg-accent disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
           >
-            <ArrowRight className="size-5" aria-hidden />
+            <ArrowRight
+              className="size-5 transition-transform duration-200 group-enabled:group-hover:translate-x-0.5"
+              aria-hidden
+            />
           </button>
         </div>
       </div>

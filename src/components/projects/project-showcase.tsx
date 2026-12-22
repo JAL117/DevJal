@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import type { Project } from "@/data/projects";
 import { localeHref, type Locale } from "@/lib/i18n";
 import { ProjectGallery } from "./project-gallery";
@@ -21,7 +22,10 @@ export function ProjectShowcase({
                 <p className="text-muted-foreground tabular-nums">
                   {project.year}
                 </p>
-                <h3 className="mt-1 text-3xl font-semibold">{project.title}</h3>
+                {/* El título viaja hasta el encabezado de su página. */}
+                <ViewTransition name={`proyecto-${project.slug}`}>
+                  <h3 className="mt-1 text-3xl font-semibold">{project.title}</h3>
+                </ViewTransition>
               </div>
               <p className="max-w-[58ch] leading-relaxed text-pretty text-muted-foreground">
                 {project.summary}
