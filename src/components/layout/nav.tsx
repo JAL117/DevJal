@@ -64,7 +64,7 @@ export function Nav() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background">
+    <header className="vidrio-barra sticky top-0 z-40 border-b border-border">
       <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-4 px-5 sm:px-6">
         <Link
           href={localeHref("/", lang)}

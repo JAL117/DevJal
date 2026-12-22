@@ -181,7 +181,7 @@ function Lightbox({
         type="button"
         aria-label={t.close}
         onClick={() => onChange(null)}
-        className="group fixed top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full border border-border bg-card transition-colors hover:bg-accent sm:top-5 sm:right-5"
+        className="group fixed top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full vidrio transition-colors hover:bg-accent sm:top-5 sm:right-5"
       >
         <X
           className="size-5 transition-transform duration-300 group-hover:rotate-90"
@@ -192,7 +192,7 @@ function Lightbox({
         type="button"
         aria-label={t.previous}
         onClick={() => move(-1)}
-        className="fixed bottom-3 left-3 grid size-11 cursor-pointer place-items-center rounded-full border border-border bg-card transition-colors hover:bg-accent sm:top-1/2 sm:bottom-auto sm:left-5 sm:-translate-y-1/2"
+        className="fixed bottom-3 left-3 grid size-11 cursor-pointer place-items-center rounded-full vidrio transition-colors hover:bg-accent sm:top-1/2 sm:bottom-auto sm:left-5 sm:-translate-y-1/2"
       >
         <ChevronLeft className="size-5" aria-hidden />
       </button>
@@ -200,7 +200,7 @@ function Lightbox({
         type="button"
         aria-label={t.next}
         onClick={() => move(1)}
-        className="fixed right-3 bottom-3 grid size-11 cursor-pointer place-items-center rounded-full border border-border bg-card transition-colors hover:bg-accent sm:top-1/2 sm:right-5 sm:bottom-auto sm:-translate-y-1/2"
+        className="fixed right-3 bottom-3 grid size-11 cursor-pointer place-items-center rounded-full vidrio transition-colors hover:bg-accent sm:top-1/2 sm:right-5 sm:bottom-auto sm:-translate-y-1/2"
       >
         <ChevronRight className="size-5" aria-hidden />
       </button>

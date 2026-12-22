@@ -1,5 +1,7 @@
 import type { Locale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site-config";
+import { cn } from "@/lib/utils";
+import { actionClass } from "@/components/ui/action";
 
 const TEXT = {
   es: {
@@ -29,7 +31,10 @@ export function ContactCTA({ lang }: { lang: Locale }) {
         <div className="mt-9 flex flex-wrap gap-3">
           <a
             href={`mailto:${siteConfig.email}`}
-            className="inline-flex min-h-12 items-center rounded-xl bg-brand px-5 font-medium break-all text-brand-foreground transition-opacity hover:opacity-90 focus-visible:ring-electric focus-visible:ring-offset-band"
+            className={cn(
+              actionClass(),
+              "h-auto min-h-12 break-all focus-visible:ring-electric focus-visible:ring-offset-band",
+            )}
           >
             {siteConfig.email}
           </a>
@@ -37,7 +42,10 @@ export function ContactCTA({ lang }: { lang: Locale }) {
             href={siteConfig.socials.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 items-center rounded-xl border border-band-line px-5 font-medium transition-colors hover:bg-band-raised focus-visible:ring-electric focus-visible:ring-offset-band"
+            className={cn(
+              actionClass({ variant: "band" }),
+              "focus-visible:ring-electric focus-visible:ring-offset-band",
+            )}
           >
             LinkedIn
           </a>

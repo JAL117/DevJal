@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { localeHref, type Locale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site-config";
+import { actionClass } from "@/components/ui/action";
+import { HeroBackdrop } from "./hero-backdrop";
 import { HeroLines } from "./hero-lines";
 
 const TEXT = {
@@ -13,6 +15,8 @@ const TEXT = {
     write: "Escríbeme",
     portrait:
       "José Alberto Morales, con lentes y sudadera azul, sonriendo de noche.",
+    now: "Hoy en 1 to 1 AI",
+    nowDetail: "Agentes de IA para WhatsApp",
   },
   en: {
     title: "I'm José Alberto, and I build AI products.",
@@ -22,6 +26,8 @@ const TEXT = {
     write: "Email me",
     portrait:
       "José Alberto Morales, wearing glasses and a blue hoodie, smiling at night.",
+    now: "Now at 1 to 1 AI",
+    nowDetail: "AI agents for WhatsApp",
   },
 };
 
@@ -30,7 +36,9 @@ export function Hero({ lang }: { lang: Locale }) {
 
   return (
     <section className="relative isolate overflow-hidden">
-      <HeroLines />
+      <HeroBackdrop>
+        <HeroLines />
+      </HeroBackdrop>
       <div className="mx-auto grid max-w-site items-center gap-14 px-5 pt-16 pb-16 sm:px-6 sm:pt-24 sm:pb-24 lg:grid-cols-[1.5fr_1fr]">
         <div>
           {/* En computadora la foto va grande a un lado; en pantallas chicas, el avatar. */}
@@ -64,13 +72,13 @@ export function Hero({ lang }: { lang: Locale }) {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href={localeHref("/projects", lang)}
-                className="inline-flex h-12 items-center rounded-xl bg-brand px-5 font-medium text-brand-foreground transition-transform duration-200 hover:scale-[1.04] active:scale-[0.98]"
+                className={actionClass()}
               >
                 {t.projects}
               </Link>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="inline-flex h-12 items-center rounded-xl border border-border bg-card px-5 font-medium transition-[transform,background-color] duration-200 hover:scale-[1.04] hover:bg-accent active:scale-[0.98]"
+                className={actionClass({ variant: "secondary" })}
               >
                 {t.write}
               </a>
@@ -90,6 +98,17 @@ export function Hero({ lang }: { lang: Locale }) {
               fetchPriority="high"
               className="h-auto w-full"
             />
+          </div>
+          {/* Ficha de vidrio sobre la foto: dónde trabaja hoy, el mismo dato del texto de arriba. */}
+          <div
+            className="vidrio aparece absolute -bottom-6 -left-10 flex items-center gap-3 rounded-2xl px-4 py-3 shadow-xl shadow-black/25"
+            style={{ animationDelay: "1100ms" }}
+          >
+            <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-electric" />
+            <div>
+              <p className="text-sm font-semibold">{t.now}</p>
+              <p className="text-[13px] text-muted-foreground">{t.nowDetail}</p>
+            </div>
           </div>
         </div>
       </div>
