@@ -13,6 +13,7 @@ import {
 } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { FadeIn } from "@/components/motion/fade-in";
+import { Emoji3D } from "@/components/icons/emoji-3d";
 import { useLocale } from "@/components/i18n/locale-provider";
 import { journey, type Stop } from "@/data/journey";
 import { localeHref, localize } from "@/lib/i18n";
@@ -249,7 +250,10 @@ function WidePath() {
                 <p className="mt-1 text-muted-foreground">{stop.period}</p>
               </div>
               <div>
-                <h3 className="text-2xl font-semibold">{stop.name}</h3>
+                <h3 className="flex items-center gap-3 text-2xl font-semibold">
+                  <Emoji3D name={stop.emoji} size={40} />
+                  {stop.name}
+                </h3>
                 <p className="mt-2 max-w-[58ch] text-lg leading-relaxed text-pretty text-muted-foreground">
                   {stop.detail}
                 </p>
@@ -337,7 +341,10 @@ function TallPath() {
               {/* En inglés los meses van con mayúscula. */}
               {lang === "es" ? stop.period.toLowerCase() : stop.period}
             </p>
-            <h3 className="mt-0.5 text-xl font-semibold">{stop.name}</h3>
+            <h3 className="mt-1 flex items-center gap-2.5 text-xl font-semibold">
+              <Emoji3D name={stop.emoji} size={30} />
+              {stop.name}
+            </h3>
             <p className="mt-1.5 leading-relaxed text-pretty text-muted-foreground">
               {stop.detail}
             </p>

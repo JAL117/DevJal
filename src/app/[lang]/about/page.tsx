@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { BookOpen, GraduationCap, Route, Store } from "lucide-react";
+import { GraduationCap } from "lucide-react";
+import { Emoji3D } from "@/components/icons/emoji-3d";
 import { education, type Education } from "@/data/experience";
 import { localeAlternates, localize } from "@/lib/i18n";
 import { readLocale, type LocaleParams } from "@/lib/locale-params";
@@ -45,17 +46,17 @@ const TEXT = {
     offWork: "Cuando no estoy trabajando",
     outside: [
       {
-        Icon: Route,
+        emoji: "compass" as const,
         title: "Algoritmos de optimización",
         text: "Me gusta aprender cómo encontrar la mejor opción entre miles.",
       },
       {
-        Icon: BookOpen,
+        emoji: "building-construction" as const,
         title: "Diseño de sistemas",
         text: "Leo sobre cómo se construyen las plataformas que aguantan a mucha gente.",
       },
       {
-        Icon: Store,
+        emoji: "convenience-store" as const,
         title: "Negocios locales",
         text: "Ayudo a digitalizar lo que todavía se lleva en papel.",
       },
@@ -93,17 +94,17 @@ const TEXT = {
     offWork: "When I'm not working",
     outside: [
       {
-        Icon: Route,
+        emoji: "compass" as const,
         title: "Optimization algorithms",
         text: "I enjoy learning how to find the best option among thousands.",
       },
       {
-        Icon: BookOpen,
+        emoji: "building-construction" as const,
         title: "System design",
         text: "I read about how platforms that serve a lot of people are built.",
       },
       {
-        Icon: Store,
+        emoji: "convenience-store" as const,
         title: "Local businesses",
         text: "I help them digitize what they still keep on paper.",
       },
@@ -239,13 +240,9 @@ export default async function AboutPage({ params }: LocaleParams) {
         </div>
         <div className="mt-10 grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <ul className="space-y-9">
-            {t.outside.map(({ Icon, title, text }) => (
+            {t.outside.map(({ emoji, title, text }) => (
               <li key={title} className="flex gap-5">
-                <Icon
-                  className="mt-0.5 size-7 shrink-0 text-brand"
-                  strokeWidth={1.6}
-                  aria-hidden
-                />
+                <Emoji3D name={emoji} size={44} className="-mt-1" />
                 <div>
                   <h3 className="text-xl font-semibold">{title}</h3>
                   <p className="mt-1.5 max-w-[48ch] leading-relaxed text-pretty text-muted-foreground">

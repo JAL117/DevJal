@@ -1,3 +1,4 @@
+import { TECH_LOGOS } from "@/components/icons/tech-logos";
 import { localize, type Locale, type Localizable } from "@/lib/i18n";
 
 type Group = { label: string; items: string };
@@ -45,9 +46,30 @@ export function StackStrip({ lang }: { lang: Locale }) {
   return (
     <section className="border-t border-border">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-        <h2 className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.08] font-semibold text-balance">
-          {lang === "es" ? "Con qué trabajo" : "What I work with"}
-        </h2>
+        <div>
+          <h2 className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.08] font-semibold text-balance">
+            {lang === "es" ? "Con qué trabajo" : "What I work with"}
+          </h2>
+          <ul
+            aria-label={lang === "es" ? "Mis tecnologías principales" : "My main technologies"}
+            className="mt-8 flex flex-wrap gap-x-2.5 gap-y-4"
+          >
+            {TECH_LOGOS.map((logo) => (
+              <li key={logo.name} className="group flex w-14 flex-col items-center gap-2">
+                <span className="grid size-14 place-items-center rounded-2xl border border-border bg-card text-muted-foreground transition-colors duration-200 group-hover:border-brand group-hover:text-foreground">
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden
+                    className="size-6 fill-current transition-transform duration-300 group-hover:scale-110"
+                  >
+                    <path d={logo.path} />
+                  </svg>
+                </span>
+                <span className="text-xs text-muted-foreground">{logo.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
         <dl className="space-y-6">
           {localize<readonly Group[]>(STACK, lang).map((group) => (
             <div
