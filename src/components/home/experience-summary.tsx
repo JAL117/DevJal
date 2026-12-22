@@ -5,7 +5,6 @@ import {
   type Education,
   type Experience,
 } from "@/data/experience";
-import { FadeIn } from "@/components/motion/fade-in";
 import { localeHref, localize, type Locale } from "@/lib/i18n";
 
 const TEXT = {
@@ -28,12 +27,7 @@ export function ExperienceSummary({ lang }: { lang: Locale }) {
       </h2>
       <ol className="mt-10 divide-y divide-border border-y border-border">
         {jobs.map((job) => (
-          <FadeIn
-            as="li"
-            y={24}
-            key={job.company}
-            className="grid gap-2 py-7 md:grid-cols-[15rem_1fr] md:gap-10"
-          >
+          <li key={job.company} className="grid gap-2 py-7 md:grid-cols-[15rem_1fr] md:gap-10">
             <p className="text-muted-foreground">{job.period}</p>
             <div>
               <h3 className="text-xl font-semibold">{job.company}</h3>
@@ -42,13 +36,9 @@ export function ExperienceSummary({ lang }: { lang: Locale }) {
                 {job.summary}
               </p>
             </div>
-          </FadeIn>
+          </li>
         ))}
-        <FadeIn
-          as="li"
-          y={24}
-          className="grid gap-2 py-7 md:grid-cols-[15rem_1fr] md:gap-10"
-        >
+        <li className="grid gap-2 py-7 md:grid-cols-[15rem_1fr] md:gap-10">
           <p className="text-muted-foreground">{school.period}</p>
           <div>
             <h3 className="text-xl font-semibold">{school.school}</h3>
@@ -56,7 +46,7 @@ export function ExperienceSummary({ lang }: { lang: Locale }) {
               {school.degree}. {school.note}
             </p>
           </div>
-        </FadeIn>
+        </li>
       </ol>
       <Link
         href={localeHref("/about", lang)}
