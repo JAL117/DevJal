@@ -8,13 +8,27 @@ import {
 import { localeHref, localize, type Locale } from "@/lib/i18n";
 
 const TEXT = {
-  es: { title: "Experiencia laboral", detail: "Ver el detalle de cada puesto" },
-  en: { title: "Work experience", detail: "See the details of each job" },
+  es: {
+    title: "Experiencia laboral",
+    detail: "Ver el detalle de cada puesto",
+    earlyPeriod: "2023 a 2024",
+    earlyTitle: "Primeros trabajos",
+    earlyRoles: "Front-end en CVM y en Ardon, Carnes & Grill; QA en SWITCH Tecnologías.",
+  },
+  en: {
+    title: "Work experience",
+    detail: "See the details of each job",
+    earlyPeriod: "2023 to 2024",
+    earlyTitle: "First jobs",
+    earlyRoles: "Front-end at CVM and at Ardon, Carnes & Grill; QA at SWITCH Tecnologías.",
+  },
 };
 
 export function ExperienceSummary({ lang }: { lang: Locale }) {
   const t = TEXT[lang];
   const jobs = localize<readonly Experience[]>(experience, lang);
+  // Los primeros trabajos van juntos en una fila; el detalle está en «Sobre mí».
+  const recent = jobs.filter((job) => !job.early);
   const school = localize<Education>(education, lang);
 
   return (
@@ -26,7 +40,7 @@ export function ExperienceSummary({ lang }: { lang: Locale }) {
         {t.title}
       </h2>
       <ol className="mt-10 divide-y divide-border border-y border-border">
-        {jobs.map((job) => (
+        {recent.map((job) => (
           <li key={job.company} className="grid gap-2 py-7 md:grid-cols-[15rem_1fr] md:gap-10">
             <p className="text-muted-foreground">{job.period}</p>
             <div>
@@ -38,6 +52,13 @@ export function ExperienceSummary({ lang }: { lang: Locale }) {
             </div>
           </li>
         ))}
+        <li className="grid gap-2 py-7 md:grid-cols-[15rem_1fr] md:gap-10">
+          <p className="text-muted-foreground">{t.earlyPeriod}</p>
+          <div>
+            <h3 className="text-xl font-semibold">{t.earlyTitle}</h3>
+            <p className="mt-0.5 text-muted-foreground">{t.earlyRoles}</p>
+          </div>
+        </li>
         <li className="grid gap-2 py-7 md:grid-cols-[15rem_1fr] md:gap-10">
           <p className="text-muted-foreground">{school.period}</p>
           <div>
