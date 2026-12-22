@@ -5,7 +5,6 @@ import {
   getProjects,
   type Project,
 } from "@/data/projects";
-import { FadeIn, StaggerContainer } from "@/components/motion/fade-in";
 import { ProjectCard } from "@/components/projects/project-card";
 import { PROJECTS_NOTE } from "@/components/projects/view-content";
 import { localeAlternates, type Locale } from "@/lib/i18n";
@@ -71,7 +70,7 @@ export default async function ProjectsPage({ params }: LocaleParams) {
   const t = TEXT[lang];
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-14 pb-20 sm:px-6 sm:pt-20 sm:pb-28">
+    <div className="mx-auto max-w-site px-5 pt-14 pb-20 sm:px-6 sm:pt-20 sm:pb-28">
       <h1 className="text-[clamp(2.4rem,6vw,4.25rem)] leading-[1.02] font-semibold">
         {t.title}
       </h1>
@@ -79,25 +78,22 @@ export default async function ProjectsPage({ params }: LocaleParams) {
         {t.intro}
       </p>
 
-      <StaggerContainer
-        staggerChildren={0.07}
-        className="mt-14 grid gap-6 md:grid-cols-2 md:grid-flow-row-dense lg:grid-cols-12"
-      >
+      {/* Sin fundido de entrada: la portada que regresa de la página del proyecto tiene que caer en una tarjeta visible. */}
+      <div className="mt-14 grid gap-6 md:grid-cols-2 md:grid-flow-row-dense lg:grid-cols-12">
         {mosaicOrder(lang).map((project) => {
           const place = PLACEMENT[project.slug] ?? { cell: "lg:col-span-4" };
           return (
-            <FadeIn key={project.slug} className={place.cell}>
-              <ProjectCard
-                project={project}
-                lang={lang}
-                lead={project.slug === "kairolink"}
-                className="h-full"
-                mediaClassName={place.media}
-              />
-            </FadeIn>
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              lang={lang}
+              lead={project.slug === "kairolink"}
+              className={place.cell}
+              mediaClassName={place.media}
+            />
           );
         })}
-      </StaggerContainer>
+      </div>
       <p className="mt-10 max-w-[65ch] text-sm text-muted-foreground">
         {PROJECTS_NOTE[lang]}
       </p>

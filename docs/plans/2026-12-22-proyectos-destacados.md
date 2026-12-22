@@ -22,7 +22,8 @@ lucide-react.
 - Sin emojis; íconos de `lucide-react`.
 - `next/image`: usar `preload` (Next 16 deprecó `priority`).
 - `prefers-reduced-motion`: sin desplazamientos, reparto, cascada ni reproducción automática.
-- Retícula de 12 columnas dentro de `max-w-6xl`; espacios según «Principios de distribución» del spec.
+- Retícula de 12 columnas dentro de `max-w-site` (1440 px, todo el sitio); espacios según «Principios de distribución»
+  del spec.
 - En esta Mac no se corren `tsc`, build ni lint completo. Verificación: ESLint de los archivos tocados, `curl`,
   `check.py` y revisión en Chrome.
 
@@ -166,8 +167,8 @@ lucide-react.
   | `ardon` | `col-span-7` | 1 |
   | `cvm` | `col-span-5` | 1 |
 
-  Orden: 1 to 1 AI y Neurotry, luego `getFeaturedProjects` y luego el resto de `getMoreProjects`. La cuadrícula aparece
-  en cascada una vez. Al final, `PROJECTS_NOTE`. Se quita la sección «En mi trabajo» de abajo.
+  Orden: 1 to 1 AI y Neurotry, luego `getFeaturedProjects` y luego el resto de `getMoreProjects`. Sin fundido de
+  entrada (ver spec, «Animaciones»). Al final, `PROJECTS_NOTE`. Se quita la sección «En mi trabajo» de abajo.
 - [ ] **Paso 3:** página del proyecto en el orden del spec.
   - Envolver en `ProjectViewer` cuando hay vistas.
   - Cabecera: `ProductDemo`, o `ProjectCover` `stack` `zoomable` con `coverLayers(project, { sizes: "(min-width:

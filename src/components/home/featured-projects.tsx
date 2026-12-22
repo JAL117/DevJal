@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getFeaturedProjects, getProjects } from "@/data/projects";
-import { FadeIn, StaggerContainer } from "@/components/motion/fade-in";
 import { ProjectCard } from "@/components/projects/project-card";
 import { PROJECTS_NOTE } from "@/components/projects/view-content";
 import { localeHref, type Locale } from "@/lib/i18n";
@@ -23,20 +22,27 @@ export function FeaturedProjects({ lang }: { lang: Locale }) {
   const [lead, ...rest] = getFeaturedProjects(lang);
 
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-6 sm:pb-28">
+    <section className="mx-auto max-w-site px-5 pb-20 sm:px-6 sm:pb-28">
       <h2 className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.08] font-semibold text-balance">
         {t.title}
       </h2>
-      <StaggerContainer className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-12">
-        <FadeIn className="md:col-span-2 lg:col-span-7 lg:row-span-2">
-          <ProjectCard project={lead} lang={lang} lead className="h-full" />
-        </FadeIn>
+      {/* Sin fundido de entrada: la portada que regresa de la página del proyecto tiene que caer en una tarjeta visible. */}
+      <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-12">
+        <ProjectCard
+          project={lead}
+          lang={lang}
+          lead
+          className="md:col-span-2 lg:col-span-7 lg:row-span-2"
+        />
         {rest.map((project) => (
-          <FadeIn key={project.slug} className="lg:col-span-5">
-            <ProjectCard project={project} lang={lang} className="h-full" />
-          </FadeIn>
+          <ProjectCard
+            key={project.slug}
+            project={project}
+            lang={lang}
+            className="lg:col-span-5"
+          />
         ))}
-      </StaggerContainer>
+      </div>
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
         <Link
           href={localeHref("/projects", lang)}

@@ -95,13 +95,19 @@ function Stack({
     hang = Math.max(0, PHONE_TOP * frontHeight + phoneWidth / phone.ratio - frontHeight);
   }
 
-  const surface = (layer: CoverLayer, shape: string) =>
+  const surface = (layer: CoverLayer, shape: string, behind = false) =>
     zoomable && viewer ? (
       <button
         type="button"
         onClick={() => viewer.open(layer.id)}
         aria-label={`${t.enlarge}: ${layer.title}`}
-        className={cn("block w-full cursor-zoom-in", shape)}
+        // Las de atrás casi no se ven y la galería ya las ofrece: el teclado pasa directo a la del frente.
+        tabIndex={behind ? -1 : undefined}
+        // El contenedor recorta lo de afuera: el anillo de foco va por dentro.
+        className={cn(
+          "block h-full w-full cursor-zoom-in focus-visible:ring-inset focus-visible:ring-offset-0",
+          shape,
+        )}
       >
         {layer.node}
       </button>
@@ -126,10 +132,11 @@ function Stack({
         .map((layer, i) => (
           <div
             key={layer.id}
-            className="pila-atras absolute bottom-0 left-0 w-[92%] overflow-hidden rounded-xl shadow-lg ring-1 shadow-black/25 ring-border after:pointer-events-none after:absolute after:inset-0 after:bg-background/30"
-            style={{ "--paso": i + 1 } as CSSProperties}
+            className="pila-atras absolute bottom-0 left-0 w-[92%] overflow-hidden rounded-xl shadow-lg ring-1 shadow-black/25 ring-border after:pointer-events-none after:absolute after:inset-0 after:bg-background/30 [&_img]:h-full [&_img]:object-cover [&_img]:object-left-top"
+            // Con la proporción del frente: una vista más alta no se asoma por arriba de la pila.
+            style={{ "--paso": i + 1, aspectRatio: front.ratio } as CSSProperties}
           >
-            {surface(layer, "rounded-xl")}
+            {surface(layer, "rounded-xl", true)}
           </div>
         ))
         .reverse()}

@@ -25,7 +25,7 @@ export default function NotFound() {
   const t = TEXT[lang];
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-24 sm:px-6 sm:py-32">
+    <div className="mx-auto max-w-site px-5 py-24 sm:px-6 sm:py-32">
       <h1 className="max-w-[18ch] text-[clamp(2.4rem,6vw,4.25rem)] leading-[1.02] font-semibold text-balance">
         {t.title}
       </h1>

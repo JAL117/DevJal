@@ -82,8 +82,12 @@ Salen de estudios de cómo se recorre una página; cada uno se vuelve una regla 
   ([efecto estética-usabilidad, NN/g](https://www.nngroup.com/articles/aesthetic-usability-effect/)). Regla: el pulido
   visual no sustituye lo básico: la tarjeta completa es el enlace, el foco de teclado se ve y nada importante depende del
   cursor.
-- **Retícula.** 12 columnas dentro del ancho actual (`max-w-6xl`), con anchos de 8 y 4, 7 y 5, y 4, 4 y 4 que se
-  alternan (ver el mosaico); líneas de texto de 65 caracteres como máximo.
+- **Retícula.** 12 columnas, con anchos de 8 y 4, 7 y 5, y 4, 4 y 4 que se alternan (ver el mosaico); líneas de texto
+  de 65 caracteres como máximo.
+- **Ancho del sitio: 1440 px.** JAL lo pidió el 2026-12-22 al ver franjas vacías a los lados en pantallas anchas. El
+  cambio aplica al sitio entero (menú, pie y todas las páginas) con un solo valor, `--container-site: 90rem`
+  (`max-w-site`), para que las orillas sigan alineadas. Debe adaptarse en todos los anchos, de 360 a 1920 px,
+  incluido el navegador al 110 % de zoom.
 
 ### Datos (`src/data/projects.ts`)
 
@@ -166,7 +170,6 @@ nota de las capturas
   pantalla y se queda en su último paso (con movimiento reducido, directo el último paso).
 - **KairoLink**, la tarjeta más grande, ocupa dos filas y además muestra sus 3 highlights y 5 tecnologías.
 - **Tablet:** 2 columnas; 1 to 1 AI y KairoLink ocupan las dos. **Móvil:** una columna, en el mismo orden.
-- La cuadrícula aparece una sola vez, en cascada, al entrar en pantalla.
 - La sección «En mi trabajo» de abajo desaparece: 1 to 1 AI y Neurotry abren el mosaico con su etiqueta en azul.
 
 ### Página de cada proyecto (`/projects/[slug]`)
@@ -198,8 +201,8 @@ Orden nuevo:
    la del frente hacia su lugar. Al pasar el cursor o enfocar con teclado, se abren un poco más y la del frente sube
    unos píxeles.
 3. **Tarjetas chicas.** Al pasar el cursor o enfocar, la imagen cambia a la segunda vista del proyecto con un fundido, y
-   el título se subraya en azul, como en las listas actuales. La cuadrícula aparece una sola vez, en cascada, al entrar
-   en pantalla.
+   el título se subraya en azul, como en las listas actuales. Las tarjetas no llevan fundido de entrada: la portada que
+   regresa de la página de un proyecto tiene que caer en una tarjeta ya visible.
 4. **Galería.** «Ver las otras N pantallas» abre el resto con una animación de altura y las nuevas aparecen en cascada.
 5. **Maqueta de 1 to 1 AI** en `/projects`: se reproduce una vez, como se describe arriba.
 

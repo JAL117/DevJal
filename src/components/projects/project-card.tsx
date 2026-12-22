@@ -177,7 +177,7 @@ export function NextProjectCard({
       <div>
         <span className="text-muted-foreground">{t.next}</span>
         <ViewTransition name={`proyecto-${project.slug}`}>
-          <span className="mt-1 block text-2xl font-semibold underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-electric sm:text-3xl">
+          <span className="mt-1 block text-2xl font-semibold underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-electric group-focus-visible:decoration-electric sm:text-3xl">
             {project.title}
           </span>
         </ViewTransition>
@@ -189,7 +189,7 @@ export function NextProjectCard({
         slug={project.slug}
         variant="swap"
         layers={layers}
-        className="transition-transform duration-300 ease-out group-hover:-translate-y-1"
+        className="transition-transform duration-300 ease-out group-hover:-translate-y-1 group-focus-visible:-translate-y-1"
       />
     </Link>
   );

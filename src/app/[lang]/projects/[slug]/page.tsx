@@ -124,7 +124,7 @@ export default async function ProjectPage({ params }: RouteParams) {
   const items = project.views ? galleryItems(project.views) : null;
 
   const article = (
-    <article className="mx-auto max-w-6xl px-5 pt-10 pb-20 sm:px-6 sm:pt-14 sm:pb-28">
+    <article className="mx-auto max-w-site px-5 pt-10 pb-20 sm:px-6 sm:pt-14 sm:pb-28">
       <Link
         href={localeHref("/projects", lang)}
         className="group inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
@@ -158,7 +158,8 @@ export default async function ProjectPage({ params }: RouteParams) {
             variant="stack"
             zoomable
             layers={coverLayers(project, {
-              sizes: "(min-width: 1200px) 1152px, 92vw",
+              // El contenido llega a 1440 px menos sus márgenes de 24 px.
+              sizes: "(min-width: 1440px) 1392px, 96vw",
               preload: true,
             })}
           />

@@ -1,20 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { useLocale } from "@/components/i18n/locale-provider";
+import { usePrefersReducedMotion } from "@/components/motion/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 import { isTall, useProjectViewer, type GalleryItem } from "./project-viewer";
 
 const TEXT = {
   es: {
     enlarge: "Ampliar",
-    more: (n: number) => `Ver las otras ${n} pantallas`,
+    more: (n: number) =>
+      n === 1 ? "Ver la otra pantalla" : `Ver las otras ${n} pantallas`,
   },
   en: {
     enlarge: "Enlarge",
-    more: (n: number) => `See the other ${n} screens`,
+    more: (n: number) =>
+      n === 1 ? "See the other screen" : `See the other ${n} screens`,
   },
 };
 
@@ -27,7 +30,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export function ProjectGallery({ items }: { items: readonly GalleryItem[] }) {
   const t = TEXT[useLocale()];
   const viewer = useProjectViewer();
-  const reduced = useReducedMotion() ?? false;
+  const reduced = usePrefersReducedMotion();
   const [expanded, setExpanded] = useState(false);
   const firstNew = useRef<HTMLButtonElement>(null);
 
@@ -49,7 +52,11 @@ export function ProjectGallery({ items }: { items: readonly GalleryItem[] }) {
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.55, delay: (i % columns) * 0.08, ease: EASE }}
+      transition={
+        reduced
+          ? { duration: 0 }
+          : { duration: 0.55, delay: (i % columns) * 0.08, ease: EASE }
+      }
     >
       <button
         ref={item.id === firstNewId ? firstNew : undefined}

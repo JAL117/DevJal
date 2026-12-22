@@ -31,7 +31,7 @@ export function Hero({ lang }: { lang: Locale }) {
   return (
     <section className="relative isolate overflow-hidden">
       <HeroLines />
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pt-16 pb-16 sm:px-6 sm:pt-24 sm:pb-24 lg:grid-cols-[1.5fr_1fr]">
+      <div className="mx-auto grid max-w-site items-center gap-14 px-5 pt-16 pb-16 sm:px-6 sm:pt-24 sm:pb-24 lg:grid-cols-[1.5fr_1fr]">
         <div>
           {/* En computadora la foto va grande a un lado; en pantallas chicas, el avatar. */}
           <span className="aparece mb-7 inline-block rounded-full bg-linear-to-br from-electric to-brand p-[3px] lg:hidden">
