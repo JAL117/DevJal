@@ -1041,6 +1041,829 @@ const projects: Localizable<readonly Project[]> = [
       },
     ],
   },
+  {
+    slug: "neurotry",
+    title: "Neurotry",
+    summary: {
+      es: "El MVP de un coach financiero con IA: registras tus deudas, ves cuánto tardarías pagando solo mínimos y obtienes un plan optimizado, con seguimiento por WhatsApp.",
+      en: "The MVP of an AI financial coach: you enter your debts, see how long paying only the minimums would take and get an optimized plan, with follow-up on WhatsApp.",
+    },
+    year: "2025",
+    role: {
+      es: "Ingeniero de software, prácticas",
+      en: "Software engineer, internship",
+    },
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Neon",
+      "Google Gemini",
+      "Twilio",
+      "Vercel",
+      "Vercel Blob",
+      "Jest",
+    ],
+    tags: [{ es: "Fintech", en: "Fintech" }, { es: "IA", en: "AI" }, "WhatsApp"],
+    status: "private",
+    featured: false,
+    fromJob: true,
+    viewsNote: {
+      es: "Capturas del sistema corriendo sin base de datos, con deudas y un plan inventados. Los bancos y su CAT vienen del catálogo de la propia app.",
+      en: "Screenshots of the system running without a database, with made-up debts and a made-up plan. The banks and their annual cost rates come from the app's own catalog.",
+    },
+    views: [
+      {
+        id: "tablero",
+        title: { es: "Tu plan optimizado", en: "Your optimized plan" },
+        caption: {
+          es: "El tablero resume el pago mensual, el plazo, el total con intereses y cuándo terminas de pagar.",
+          en: "The dashboard sums up the monthly payment, the term, the total with interest and when you finish paying.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/neurotry/tablero.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Tablero del plan optimizado con pago mensual de $5,648, plazo de 17 meses, total de $96,016 e intereses de $33,316.",
+            en: "Optimized plan dashboard with a $5,648 monthly payment, a 17-month term, a $96,016 total and $33,316 in interest.",
+          },
+        },
+      },
+      {
+        id: "comparacion",
+        title: {
+          es: "Mínimos contra plan",
+          en: "Minimums versus the plan",
+        },
+        caption: {
+          es: "Antes de crear el plan, la app muestra cuánto tardarías pagando solo los mínimos y cuánto con el plan.",
+          en: "Before creating the plan, the app shows how long paying only the minimums would take, and how long the plan would.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/neurotry/comparacion.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Gráfica de barras: 4 años pagando mínimos contra 1.4 años con el plan optimizado, 65% menos tiempo.",
+            en: "Bar chart: 4 years paying the minimums versus 1.4 years with the optimized plan, 65% less time.",
+          },
+        },
+      },
+      {
+        id: "por-deuda",
+        title: { es: "Plan por deuda", en: "Plan by debt" },
+        caption: {
+          es: "Método avalancha: primero la deuda con el costo anual más alto. Cada una muestra su pago, su prioridad y en qué mes se liquida.",
+          en: "Avalanche method: the debt with the highest annual cost goes first. Each one shows its payment, its priority and the month it gets paid off.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/neurotry/por-deuda.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Plan de pago por deuda: tarjeta Banamex con prioridad 1 y tarjeta Santander con prioridad 2, con su saldo, intereses y mes en que se liquidan.",
+            en: "Payment plan by debt: a Banamex card with priority 1 and a Santander card with priority 2, with their balance, interest and payoff month.",
+          },
+        },
+      },
+      {
+        id: "ahorro",
+        title: { es: "Cuánto ahorras", en: "How much you save" },
+        caption: {
+          es: "La comparación en dinero y en tiempo: intereses totales, meses ahorrados y la diferencia en el pago mensual.",
+          en: "The comparison in money and in time: total interest, months saved and the difference in the monthly payment.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/neurotry/ahorro.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Comparación de planes: $73,424 de ahorro, 31 meses menos y la diferencia de intereses entre pagar mínimos y el plan optimizado.",
+            en: "Plan comparison: $73,424 saved, 31 fewer months and the interest difference between paying minimums and the optimized plan.",
+          },
+        },
+      },
+      {
+        id: "deudas",
+        title: { es: "Tus deudas", en: "Your debts" },
+        caption: {
+          es: "Cada deuda con su banco, su costo anual total, su saldo y su pago mínimo.",
+          en: "Each debt with its bank, its total annual cost, its balance and its minimum payment.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/neurotry/deudas.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Lista de tres deudas registradas: dos tarjetas de crédito y un crédito personal, con saldo, pago mínimo y tasa de interés.",
+            en: "List of three registered debts: two credit cards and a personal loan, with balance, minimum payment and interest rate.",
+          },
+        },
+      },
+      {
+        id: "plan",
+        title: { es: "Ajusta tu plan", en: "Adjust your plan" },
+        caption: {
+          es: "El pago mensual recomendado, cuánto más puedes pagar y el día del mes en que prefieres pagar.",
+          en: "The recommended monthly payment, how much more you can pay and the day of the month you prefer to pay.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/neurotry/plan.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Pantalla para ajustar el plan con las tres deudas y un pago mensual base de $5,648.",
+            en: "Screen to adjust the plan with the three debts and a base monthly payment of $5,648.",
+          },
+        },
+      },
+      {
+        id: "diagnostico",
+        title: { es: "Diagnóstico", en: "Diagnosis" },
+        caption: {
+          es: "El registro de cada deuda: tipo, saldo y pago mínimo, con foto opcional del estado de cuenta.",
+          en: "Entering each debt: type, balance and minimum payment, with an optional photo of the account statement.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/neurotry/diagnostico.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Formulario del diagnóstico inicial para registrar una deuda.",
+            en: "Initial diagnosis form to enter a debt.",
+          },
+        },
+      },
+      {
+        id: "consejos",
+        title: { es: "Consejos", en: "Advice" },
+        caption: {
+          es: "La estrategia y las recomendaciones que acompañan al plan.",
+          en: "The strategy and the recommendations that come with the plan.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/neurotry/consejos.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Consejos financieros con la estrategia principal y tres recomendaciones numeradas.",
+            en: "Financial advice with the main strategy and three numbered recommendations.",
+          },
+        },
+      },
+      {
+        id: "inicio",
+        title: { es: "Inicio", en: "Home" },
+        caption: {
+          es: "La entrada al coach: plan personalizado, recordatorios por WhatsApp y seguimiento de logros.",
+          en: "The way into the coach: a personalized plan, WhatsApp reminders and progress tracking.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/neurotry/inicio.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Pantalla de inicio de Mi Coach Financiero con el botón para comenzar el diagnóstico.",
+            en: "Home screen of the financial coach with the button to start the diagnosis.",
+          },
+        },
+      },
+    ],
+    hero: {
+      eyebrow: { es: "Fintech + IA", en: "Fintech + AI" },
+      headline: {
+        es: "Un coach financiero que arma tu plan para salir de deudas.",
+        en: "A financial coach that builds your plan to get out of debt.",
+      },
+      lede: {
+        es: "Durante mis prácticas en Neurotry construí de punta a punta el MVP de un sistema de deudas: la persona registra lo que debe, ve cuánto tardaría pagando solo mínimos y obtiene un plan optimizado con Gemini, con seguimiento por WhatsApp.",
+        en: "During my internship at Neurotry I built, end to end, the MVP of a debt system: people enter what they owe, see how long paying only the minimums would take and get an optimized plan from Gemini, with follow-up on WhatsApp.",
+      },
+    },
+    highlights: [
+      {
+        label: { es: "Pruebas", en: "Testing" },
+        value: {
+          es: "45 pruebas, 87.5% de cobertura",
+          en: "45 tests, 87.5% coverage",
+        },
+      },
+      {
+        label: { es: "Tiempos medidos", en: "Measured times" },
+        value: {
+          es: "API en 1.8 s, tablero en 1.4 s",
+          en: "API in 1.8 s, dashboard in 1.4 s",
+        },
+      },
+      {
+        label: { es: "Periodo", en: "Period" },
+        value: {
+          es: "Septiembre a diciembre de 2025",
+          en: "September to December 2025",
+        },
+      },
+    ],
+    sections: [
+      {
+        title: { es: "Contexto", en: "Context" },
+        body: [
+          {
+            es: "En México mucha gente lleva varias deudas a la vez y no sabe cuál pagar primero. La idea era un coach que ordene los pagos y acompañe por WhatsApp, donde la gente ya está.",
+            en: "In Mexico many people carry several debts at once and don't know which one to pay first. The idea was a coach that orders the payments and follows up on WhatsApp, where people already are.",
+          },
+        ],
+      },
+      {
+        title: { es: "Mi parte", en: "My part" },
+        body: [
+          {
+            es: "Lo construí de punta a punta como practicante, con revisión semanal del supervisor técnico: la web y la API en Next.js, la base de datos, la integración con Gemini y el bot de WhatsApp.",
+            en: "I built it end to end as an intern, with a weekly review from the technical supervisor: the web app and the API in Next.js, the database, the Gemini integration and the WhatsApp bot.",
+          },
+        ],
+      },
+      {
+        title: {
+          es: "Lo que decidí y por qué",
+          en: "What I decided, and why",
+        },
+        body: [
+          {
+            es: "Next.js en lugar de React con un backend aparte: rutas de API, despliegue sencillo en Vercel y poco tiempo para el MVP. PostgreSQL en lugar de MongoDB, porque los datos son relacionales y necesitan transacciones.",
+            en: "Next.js instead of React with a separate backend: API routes, simple deployment on Vercel and little time for the MVP. PostgreSQL instead of MongoDB, because the data is relational and needs transactions.",
+          },
+          {
+            es: "Gemini en lugar de GPT, por costo e integración; Twilio en lugar de la API directa de WhatsApp, por sus herramientas de depuración. Sin conexión con bancos: por regulación, la captura es manual.",
+            en: "Gemini instead of GPT, for cost and integration; Twilio instead of the WhatsApp API directly, for its debugging tools. No bank connection: because of regulation, people enter their data by hand.",
+          },
+        ],
+      },
+      {
+        title: { es: "Resultados", en: "Results" },
+        body: [
+          {
+            es: "45 pruebas unitarias, de integración y E2E, con 87.5% de cobertura. La API responde en 1.8 s, el tablero carga en 1.4 s y el plan con IA se genera en 8.2 s.",
+            en: "45 unit, integration and E2E tests, with 87.5% coverage. The API responds in 1.8 s, the dashboard loads in 1.4 s and the AI plan is generated in 8.2 s.",
+          },
+          {
+            es: "En el camino corregí una consulta N+1 con un JOIN y agregué un circuit breaker para que una falla de Gemini no tumbara el resto.",
+            en: "Along the way I fixed an N+1 query with a JOIN and added a circuit breaker so a Gemini failure wouldn't take down the rest.",
+          },
+        ],
+      },
+      {
+        title: {
+          es: "Lo que haría distinto",
+          en: "What I'd do differently",
+        },
+        body: [
+          {
+            es: "Diseñaría antes el esquema de la base de datos, adelantaría las pruebas de integración y guardaría en caché las respuestas de Gemini desde el principio.",
+            en: "I'd design the database schema earlier, start the integration tests sooner and cache Gemini's responses from the beginning.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ardon",
+    title: "Ardon",
+    summary: {
+      es: "App web de comandas para un restaurante: el mesero toma el pedido, la cocina avisa cuando está listo y la administración sigue las ventas del día.",
+      en: "An order-taking web app for a restaurant: the waiter takes the order, the kitchen says when it is ready and management follows the day's sales.",
+    },
+    year: "2023",
+    role: { es: "Desarrollador front-end", en: "Front-end developer" },
+    stack: [
+      "React",
+      "Vite",
+      "React Bootstrap",
+      "React Router",
+      "Axios",
+      "Chart.js",
+      "Socket.io",
+      "SweetAlert2",
+      "Framer Motion",
+      "Node.js",
+      "Express",
+      "MongoDB",
+    ],
+    tags: [{ es: "Restaurantes", en: "Restaurants" }, { es: "Tiempo real", en: "Real time" }],
+    status: "private",
+    featured: false,
+    viewsNote: {
+      es: "Capturas del sistema corriendo con datos inventados: el menú, los pedidos, las ventas y los empleados no son reales.",
+      en: "Screenshots of the system running with made-up data: the menu, orders, sales and staff are not real.",
+    },
+    views: [
+      {
+        id: "comanda",
+        title: { es: "Tomar un pedido", en: "Taking an order" },
+        caption: {
+          es: "El mesero elige los platillos por categoría y arma la comanda: mesa, notas para la cocina y total.",
+          en: "The waiter picks dishes by category and builds the order: table, notes for the kitchen and total.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/ardon/comanda.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Platillos de la categoría Tlayuda junto a una comanda para la mesa 4 con tres productos y un total de $575.",
+            en: "Dishes from the Tlayuda category next to an order for table 4 with three items and a $575 total.",
+          },
+        },
+      },
+      {
+        id: "cocina",
+        title: { es: "Cocina", en: "Kitchen" },
+        caption: {
+          es: "La cocina ve las órdenes por preparar, separadas entre sucursal y a domicilio. Al marcar una como lista, la sucursal recibe el aviso al momento.",
+          en: "The kitchen sees the orders to prepare, split between dine-in and delivery. When it marks one as ready, the restaurant floor gets the notice right away.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/ardon/cocina.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Órdenes de sucursal con número de mesa y órdenes a domicilio, cada una con sus productos y notas.",
+            en: "Dine-in orders with their table number and delivery orders, each with its items and notes.",
+          },
+        },
+      },
+      {
+        id: "envios",
+        title: { es: "Envíos", en: "Deliveries" },
+        caption: {
+          es: "El repartidor ve qué lleva cada orden y cuánto cobrar, consulta el nombre y la dirección del cliente y confirma la entrega.",
+          en: "The delivery driver sees what each order carries and how much to collect, checks the customer's name and address and confirms the delivery.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/ardon/envios.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Dos órdenes a domicilio con sus productos, notas y total a pagar.",
+            en: "Two delivery orders with their items, notes and total due.",
+          },
+        },
+      },
+      {
+        id: "ventas",
+        title: { es: "Ventas del día", en: "Daily sales" },
+        caption: {
+          es: "La administración ve cuántas órdenes hubo y cuánto se vendió en el día, las ventas de la semana y qué categorías se venden más.",
+          en: "Management sees how many orders came in and how much was sold that day, the week's sales and which categories sell most.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/ardon/ventas.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Panel con 8 órdenes y $2765 en ventas del día, una gráfica de barras con las ventas de la semana y una de pastel por categoría.",
+            en: "Dashboard with 8 orders and $2765 in sales for the day, a bar chart of the week's sales and a pie chart by category.",
+          },
+        },
+      },
+      {
+        id: "historial",
+        title: { es: "Historial", en: "Order history" },
+        caption: {
+          es: "El historial busca los pedidos de una fecha y suma lo que se vendió ese día.",
+          en: "The history finds the orders from a given date and adds up what was sold that day.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/ardon/historial.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Tabla de pedidos del 24 de noviembre de 2023 con su total, si fue a domicilio, el cliente y los productos.",
+            en: "Table of orders from November 24, 2023 with their total, whether they were delivered, the customer and the items.",
+          },
+        },
+      },
+      {
+        id: "menu",
+        title: { es: "Menú", en: "Menu" },
+        caption: {
+          es: "La administración edita el menú: agrega y borra categorías y platillos, y cambia precios.",
+          en: "Management edits the menu: it adds and removes categories and dishes, and changes prices.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/ardon/menu.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Platillos de la categoría Tlayuda con botones para cambiar el precio o borrarlos, y botones para agregar una categoría o un platillo.",
+            en: "Dishes from the Tlayuda category with buttons to change their price or remove them, and buttons to add a category or a dish.",
+          },
+        },
+      },
+      {
+        id: "empleados",
+        title: { es: "Empleados", en: "Staff" },
+        caption: {
+          es: "La tabla de empleados con su rol. La administración edita sus datos o los da de baja.",
+          en: "The staff table with each person's role. Management edits their details or removes them.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/ardon/empleados.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Tabla de cuatro empleados con teléfono, dirección y rol.",
+            en: "Table of four staff members with phone, address and role.",
+          },
+        },
+      },
+      {
+        id: "login",
+        title: { es: "Inicio de sesión", en: "Sign-in" },
+        caption: {
+          es: "Cada quien entra con su usuario y ve solo las pantallas de su rol.",
+          en: "Everyone signs in with their own user and only sees the screens for their role.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/ardon/login.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Inicio de sesión con usuario y contraseña junto a una foto de comida.",
+            en: "Sign-in with username and password next to a photo of food.",
+          },
+        },
+      },
+    ],
+    hero: {
+      eyebrow: { es: "Restaurantes", en: "Restaurants" },
+      headline: {
+        es: "Las comandas de un restaurante, del mesero a la cocina y de vuelta.",
+        en: "A restaurant's orders, from the waiter to the kitchen and back.",
+      },
+      lede: {
+        es: "Ardon es una cenaduría que atiende en su local y a domicilio. Hicimos una app web para que el mesero tome el pedido, la cocina avise cuando está listo y la administración sepa cuánto se vendió.",
+        en: "Ardon is a restaurant that serves on site and delivers. We built a web app so the waiter can take the order, the kitchen can say when it is ready and management knows how much was sold.",
+      },
+    },
+    highlights: [
+      {
+        label: { es: "Equipo", en: "Team" },
+        value: { es: "3 desarrolladores", en: "3 developers" },
+      },
+      {
+        label: { es: "Mis commits", en: "My commits" },
+        value: { es: "41 de 71", en: "41 of 71" },
+      },
+      {
+        label: { es: "Periodo", en: "Period" },
+        value: { es: "Septiembre a diciembre de 2023", en: "September to December 2023" },
+      },
+    ],
+    sections: [
+      {
+        title: { es: "Contexto", en: "Context" },
+        body: [
+          {
+            es: "Cada orden pasa por varias manos: el mesero la toma, la cocina la prepara y, si es a domicilio, el repartidor la lleva. Al cierre, la administración necesita saber cuánto se vendió.",
+            en: "Each order goes through several hands: the waiter takes it, the kitchen prepares it and, for deliveries, the driver takes it out. At closing time, management needs to know how much was sold.",
+          },
+        ],
+      },
+      {
+        title: { es: "Mi parte", en: "My part" },
+        body: [
+          {
+            es: "Fui uno de los tres desarrolladores del frontend. Armé su base: el enrutamiento, los layouts y el menú de navegación con permisos por rol. También hice el registro de usuarios, los contadores del panel de ventas, las tarjetas de platillos y el aviso que llega a la sucursal cuando la cocina termina una orden.",
+            en: "I was one of the three front-end developers. I set up its base: the routing, the layouts and the navigation menu with role-based permissions. I also built the user sign-up, the sales dashboard counters, the dish cards and the notice the floor gets when the kitchen finishes an order.",
+          },
+          {
+            es: "Hice 41 de los 71 commits. Las pantallas de cocina y envíos, la comanda, las gráficas, el historial y la edición del menú las hizo otro compañero; en las gráficas, yo ajusté los colores y las etiquetas.",
+            en: "I made 41 of the 71 commits. The kitchen and delivery screens, the order form, the charts, the history and the menu editing were built by a teammate; on the charts, I tuned the colors and labels.",
+          },
+        ],
+      },
+      {
+        title: { es: "Cada quien ve lo suyo", en: "Everyone sees their own part" },
+        body: [
+          {
+            es: "El mesero toma pedidos y ve las órdenes de la sucursal; la cocina, las órdenes por preparar; el repartidor, los envíos. La administración ve todo y además el panel de ventas, los empleados y el menú.",
+            en: "The waiter takes orders and sees the dine-in orders; the kitchen, the orders to prepare; the driver, the deliveries. Management sees everything, plus the sales dashboard, the staff and the menu.",
+          },
+        ],
+      },
+      {
+        title: { es: "Arquitectura", en: "Architecture" },
+        body: [
+          {
+            es: "Frontend en React con Vite, React Bootstrap y React Router; Chart.js para las gráficas, SweetAlert2 para los avisos y Framer Motion para las transiciones. Backend en Node.js con Express y MongoDB, y Socket.io para los avisos en tiempo real.",
+            en: "React front end with Vite, React Bootstrap and React Router; Chart.js for the charts, SweetAlert2 for alerts and Framer Motion for transitions. Node.js back end with Express and MongoDB, and Socket.io for the real-time notices.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "cvm",
+    title: "CVM",
+    summary: {
+      es: "Sistema web para una financiera de microcréditos: altas de clientas y avales, cobro semanal con recargos por atraso y control de usuarias.",
+      en: "A web system for a microcredit lender: client and guarantor sign-up, weekly collection with late fees and user management.",
+    },
+    year: "2023",
+    role: { es: "Desarrollador front-end", en: "Front-end developer" },
+    stack: [
+      "React",
+      "Vite",
+      "React Bootstrap",
+      "React Router",
+      "Axios",
+      "SweetAlert2",
+      "Moment.js",
+      "Node.js",
+      "Express",
+      "MySQL",
+      "JWT",
+      "bcrypt",
+    ],
+    tags: [{ es: "Fintech", en: "Fintech" }, { es: "Microcréditos", en: "Microcredit" }],
+    status: "private",
+    featured: false,
+    viewsNote: {
+      es: "Capturas del sistema corriendo con datos inventados. Las fotos de personas del sistema original se cambiaron por un fondo azul.",
+      en: "Screenshots of the system running with made-up data. The photos of people in the original system were replaced with a blue background.",
+    },
+    views: [
+      {
+        id: "pagos",
+        title: { es: "Cobro semanal", en: "Weekly collection" },
+        caption: {
+          es: "La tabla de pagos muestra el crédito, el total a pagar, lo pagado, el último y el próximo pago, y en qué semana va cada clienta.",
+          en: "The payments table shows the loan, the total due, what has been paid, the last and next payment, and which week each client is on.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/cvm/pagos.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Tabla de pagos con ocho clientas, su crédito, total a pagar, lo pagado y la semana de pago.",
+            en: "Payments table with eight clients, their loan, total due, amount paid and payment week.",
+          },
+        },
+      },
+      {
+        id: "moratorios",
+        title: { es: "Recargos por atraso", en: "Late fees" },
+        caption: {
+          es: "Si el pago llega después del lunes que tocaba, el sistema calcula cuántos recargos corresponden y pregunta si se cobran.",
+          en: "If the payment arrives after the Monday it was due, the system works out how many late fees apply and asks whether to charge them.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/cvm/moratorios.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Ventana de registrar pago que avisa de dos recargos por atraso y pregunta si se cobrarán.",
+            en: "Payment window that warns of two late fees and asks whether they will be charged.",
+          },
+        },
+      },
+      {
+        id: "clientas",
+        title: { es: "Clientas", en: "Clients" },
+        caption: {
+          es: "Cada coordinadora ve a sus clientas, y desde ahí consulta su aval, su estado o modifica sus datos.",
+          en: "Each coordinator sees her clients, and from there checks their guarantor, their status or edits their details.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/cvm/clientas.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Tabla de clientas con dirección, teléfono y botones de aval, estado, modificar y eliminar.",
+            en: "Clients table with address, phone and buttons for guarantor, status, edit and delete.",
+          },
+        },
+      },
+      {
+        id: "estado",
+        title: { es: "Estado de la clienta", en: "Client's status" },
+        caption: {
+          es: "El saldo con y sin recargos, la semana de pago y si ya puede renovar su crédito.",
+          en: "The balance with and without late fees, the payment week and whether she can renew her loan yet.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/cvm/estado.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Estado de una clienta con su dirección, fecha de inicio del crédito, semana de pago, deuda y deuda con recargos.",
+            en: "A client's status with her address, loan start date, payment week, debt and debt with late fees.",
+          },
+        },
+      },
+      {
+        id: "registrar-pago",
+        title: { es: "Registrar un pago", en: "Recording a payment" },
+        caption: {
+          es: "Al cobrar se captura la fecha de pago; con ella el sistema sabe si hubo atraso.",
+          en: "When collecting, the payment date is entered; with it the system knows whether the payment was late.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/cvm/registrar-pago.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Ventana para registrar un pago que pide la fecha de pago.",
+            en: "Window to record a payment that asks for the payment date.",
+          },
+        },
+      },
+      {
+        id: "registro",
+        title: {
+          es: "Alta de clienta y aval",
+          en: "Client and guarantor sign-up",
+        },
+        caption: {
+          es: "Un solo formulario registra a la clienta, a su aval, sus direcciones y el monto del crédito.",
+          en: "A single form registers the client, her guarantor, their addresses and the loan amount.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/cvm/registro.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Formulario para agregar una clienta con sus datos personales y los de su aval.",
+            en: "Form to add a client with her personal details and those of her guarantor.",
+          },
+        },
+      },
+      {
+        id: "aval",
+        title: { es: "Aval", en: "Guarantor" },
+        caption: {
+          es: "Los datos de la persona que respalda el crédito de cada clienta.",
+          en: "The details of the person who backs each client's loan.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/cvm/aval.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Datos del aval de una clienta: nombre, dirección y teléfono.",
+            en: "A client's guarantor details: name, address and phone.",
+          },
+        },
+      },
+      {
+        id: "menu",
+        title: { es: "Menú principal", en: "Main menu" },
+        caption: {
+          es: "Las coordinadoras ven clientas, altas y pagos; la administradora, además, a las usuarias.",
+          en: "Coordinators see clients, sign-ups and payments; the administrator also sees the users.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/cvm/menu.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Menú con los accesos a registro de usuarios, usuarios, clientas, agregar clienta y pagos.",
+            en: "Menu with shortcuts to user sign-up, users, clients, add client and payments.",
+          },
+        },
+      },
+      {
+        id: "usuarios",
+        title: { es: "Usuarias", en: "Users" },
+        caption: {
+          es: "La administradora da de alta y de baja a las coordinadoras y define su rango.",
+          en: "The administrator adds and removes coordinators and sets their role.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/cvm/usuarios.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Tabla de usuarias con teléfono, correo y rango.",
+            en: "Users table with phone, email and role.",
+          },
+        },
+      },
+      {
+        id: "login",
+        title: { es: "Inicio de sesión", en: "Sign-in" },
+        caption: {
+          es: "La entrada con ID y contraseña; la contraseña también se recupera por correo.",
+          en: "Sign-in with ID and password; the password can also be recovered by email.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/cvm/login.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Inicio de sesión con ID y contraseña.",
+            en: "Sign-in with ID and password.",
+          },
+        },
+      },
+    ],
+    hero: {
+      eyebrow: { es: "Microcréditos", en: "Microcredit" },
+      headline: {
+        es: "El cobro semanal de una financiera de microcréditos, en una app web.",
+        en: "The weekly collection of a microcredit lender, in a web app.",
+      },
+      lede: {
+        es: "CVM presta microcréditos con un aval y pagos cada semana. Hicimos un sistema web para registrar a cada clienta, cobrar su pago semanal y calcular los recargos cuando se atrasa.",
+        en: "CVM gives out microloans backed by a guarantor, with payments every week. We built a web system to register each client, collect her weekly payment and work out the late fees when she falls behind.",
+      },
+    },
+    highlights: [
+      {
+        label: { es: "Equipo", en: "Team" },
+        value: { es: "3 desarrolladores", en: "3 developers" },
+      },
+      {
+        label: { es: "Mi parte", en: "My part" },
+        value: { es: "Frontend en React", en: "React front end" },
+      },
+      {
+        label: { es: "Periodo", en: "Period" },
+        value: { es: "Mayo a agosto de 2023", en: "May to August 2023" },
+      },
+    ],
+    sections: [
+      {
+        title: { es: "Contexto", en: "Context" },
+        body: [
+          {
+            es: "Las coordinadoras de CVM cobran a sus clientas cada semana. Cada crédito tiene un aval, se paga en 14 semanas y, si un pago llega tarde, genera un recargo.",
+            en: "CVM's coordinators collect from their clients every week. Each loan has a guarantor, is paid over 14 weeks and, if a payment is late, adds a late fee.",
+          },
+        ],
+      },
+      {
+        title: { es: "Mi parte", en: "My part" },
+        body: [
+          {
+            es: "Fui uno de los tres desarrolladores. Hice el frontend en React: las pantallas de clientas, pagos y altas, y su conexión con la API.",
+            en: "I was one of the three developers. I built the React front end: the clients, payments and sign-up screens, and their connection to the API.",
+          },
+        ],
+      },
+      {
+        title: { es: "Las reglas del negocio", en: "The business rules" },
+        body: [
+          {
+            es: "Cada pago semanal es el 10% del monto y el total es 1.4 veces lo prestado. El próximo pago cae siempre en lunes; si se paga después, cada atraso suma un recargo de $50.",
+            en: "Each weekly payment is 10% of the amount, and the total is 1.4 times what was lent. The next payment always falls on a Monday; if it is paid later, each delay adds a $50 fee.",
+          },
+          {
+            es: "Desde la semana 10, y sin recargos pendientes, la clienta puede renovar su crédito.",
+            en: "From week 10 on, and with no pending fees, the client can renew her loan.",
+          },
+        ],
+      },
+      {
+        title: { es: "Arquitectura", en: "Architecture" },
+        body: [
+          {
+            es: "Frontend en React con Vite, React Bootstrap y React Router; SweetAlert2 para los avisos y Moment.js para las fechas. Backend en Node.js con Express y MySQL, con sesión por JWT y contraseñas cifradas con bcrypt.",
+            en: "React front end with Vite, React Bootstrap and React Router; SweetAlert2 for alerts and Moment.js for dates. Node.js back end with Express and MySQL, with JWT sessions and passwords hashed with bcrypt.",
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export function getProjects(lang: Locale) {

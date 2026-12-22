@@ -81,6 +81,7 @@ export const experience: Localizable<readonly Experience[]> = [
         en: "Measured times: the API responds in 1.8 s and the dashboard loads in 1.4 s.",
       },
     ],
+    href: "/projects/neurotry",
   },
   {
     company: "Freelance",
@@ -157,6 +158,7 @@ export const experience: Localizable<readonly Experience[]> = [
       },
     ],
     early: true,
+    href: "/projects/ardon",
   },
   {
     company: "CVM",
@@ -178,6 +180,7 @@ export const experience: Localizable<readonly Experience[]> = [
       },
     ],
     early: true,
+    href: "/projects/cvm",
   },
 ];
 
