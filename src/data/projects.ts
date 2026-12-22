@@ -1338,6 +1338,558 @@ const projects: Localizable<readonly Project[]> = [
     ],
   },
   {
+    slug: "pawcure",
+    title: "PawCure",
+    summary: {
+      es: "Plataforma para clínicas veterinarias: 10 calculadoras clínicas, pacientes con su historial y recetas en PDF.",
+      en: "A platform for veterinary clinics: 10 clinical calculators, patients with their history and prescriptions as PDFs.",
+    },
+    year: "2026",
+    role: { es: "Desarrollador full stack", en: "Full-stack developer" },
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "jsPDF",
+    ],
+    tags: [{ es: "Veterinaria", en: "Veterinary" }, { es: "Salud", en: "Health" }],
+    status: "archived",
+    featured: false,
+    links: {
+      repo: "https://github.com/JAL117/Vet",
+    },
+    viewsNote: {
+      es: "Capturas del sistema corriendo con datos inventados: los pacientes, sus dueños y las consultas no son reales.",
+      en: "Screenshots of the system running with made-up data: the patients, their owners and the visits are not real.",
+    },
+    views: [
+      {
+        id: "inicio",
+        title: { es: "Inicio", en: "Home" },
+        caption: {
+          es: "Los módulos de la plataforma: calculadoras, recetas y pacientes.",
+          en: "The platform's modules: calculators, prescriptions and patients.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/pawcure/inicio.png",
+          width: 1388,
+          height: 868,
+          alt: {
+            es: "Inicio con los módulos de calculadoras clínicas, recetas médicas y gestión de pacientes.",
+            en: "Home with the clinical calculators, prescriptions and patient management modules.",
+          },
+        },
+      },
+      {
+        id: "fluidoterapia",
+        title: { es: "Fluidoterapia", en: "Fluid therapy" },
+        caption: {
+          es: "Con el peso y el porcentaje de deshidratación, calcula el mantenimiento, el déficit, el total del día y la velocidad de goteo.",
+          en: "From the weight and the dehydration percentage, it works out maintenance, deficit, the daily total and the drip rate.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/pawcure/fluidoterapia.png",
+          width: 1388,
+          height: 868,
+          alt: {
+            es: "Calculadora de fluidoterapia para un perro de 28.4 kg con 6% de deshidratación: 3408 ml en 24 horas a 47.3 gotas por minuto.",
+            en: "Fluid therapy calculator for a 28.4 kg dog with 6% dehydration: 3408 ml over 24 hours at 47.3 drops per minute.",
+          },
+        },
+      },
+      {
+        id: "pacientes",
+        title: { es: "Pacientes", en: "Patients" },
+        caption: {
+          es: "Cada veterinario ve solo a sus pacientes, con filtros por especie y búsqueda por nombre o dueño.",
+          en: "Each vet only sees their own patients, with species filters and search by name or owner.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/pawcure/pacientes.png",
+          width: 1388,
+          height: 868,
+          alt: {
+            es: "Lista de seis pacientes con su raza, dueño, peso y edad.",
+            en: "List of six patients with their breed, owner, weight and age.",
+          },
+        },
+      },
+      {
+        id: "historial",
+        title: { es: "Historial clínico", en: "Medical history" },
+        caption: {
+          es: "Las consultas de un paciente, con motivo, diagnóstico, peso y temperatura.",
+          en: "A patient's visits, with reason, diagnosis, weight and temperature.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/pawcure/historial.png",
+          width: 1388,
+          height: 868,
+          alt: {
+            es: "Historial clínico con tres consultas de una perra Golden Retriever.",
+            en: "Medical history with three visits for a Golden Retriever.",
+          },
+        },
+      },
+      {
+        id: "receta",
+        title: { es: "Receta", en: "Prescription" },
+        caption: {
+          es: "La receta se llena desde un paciente registrado, se descarga en PDF y queda guardada en su historial.",
+          en: "The prescription is filled in from a registered patient, downloaded as a PDF and saved to their history.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/pawcure/receta.png",
+          width: 1388,
+          height: 868,
+          alt: {
+            es: "Generador de recetas con los datos de la paciente, el diagnóstico y el tratamiento.",
+            en: "Prescription generator with the patient's details, diagnosis and treatment.",
+          },
+        },
+      },
+    ],
+    hero: {
+      eyebrow: { es: "Veterinaria", en: "Veterinary" },
+      headline: {
+        es: "Calculadoras, pacientes y recetas para una clínica veterinaria, en un solo lugar.",
+        en: "Calculators, patients and prescriptions for a veterinary clinic, in one place.",
+      },
+      lede: {
+        es: "PawCure junta lo que un veterinario calcula y escribe en cada consulta: dosis y fluidos, la ficha de cada paciente con su historial y la receta que entrega al final.",
+        en: "PawCure brings together what a vet works out and writes down at every visit: doses and fluids, each patient's record with their history and the prescription they hand over at the end.",
+      },
+    },
+    highlights: [
+      {
+        label: { es: "Calculadoras", en: "Calculators" },
+        value: { es: "10 clínicas", en: "10 clinical" },
+      },
+      {
+        label: { es: "Equipo", en: "Team" },
+        value: { es: "Lo hice solo", en: "Solo project" },
+      },
+      {
+        label: { es: "Idiomas", en: "Languages" },
+        value: { es: "Español e inglés", en: "Spanish and English" },
+      },
+    ],
+    sections: [
+      {
+        title: { es: "Contexto", en: "Context" },
+        body: [
+          {
+            es: "En cada consulta hay cuentas que se repiten: la dosis según el peso, los fluidos para un paciente deshidratado, la energía que necesita al día. Después hay que escribir la receta y anotar la visita en el expediente.",
+            en: "Every visit has calculations that come up again and again: the dose by weight, the fluids for a dehydrated patient, the energy it needs per day. Then the prescription has to be written and the visit added to the record.",
+          },
+        ],
+      },
+      {
+        title: { es: "Mi parte", en: "My part" },
+        body: [
+          {
+            es: "Lo hice solo: la interfaz, la base de datos y su seguridad, la autenticación y el PDF de la receta. La app está en español e inglés.",
+            en: "I built it on my own: the interface, the database and its security, authentication and the prescription PDF. The app is in Spanish and English.",
+          },
+        ],
+      },
+      {
+        title: { es: "Qué hace", en: "What it does" },
+        body: [
+          {
+            es: "Diez calculadoras en cuatro grupos: emergencias, farmacología, nutrición y general. Van del déficit de fluidos y las transfusiones a la energía diaria y la edad equivalente, y calculan en el navegador.",
+            en: "Ten calculators in four groups: emergencies, pharmacology, nutrition and general. They range from fluid deficit and transfusions to daily energy needs and equivalent age, and they run in the browser.",
+          },
+          {
+            es: "La receta toma los datos de un paciente registrado, se descarga en PDF y queda en su historial clínico.",
+            en: "The prescription takes the details of a registered patient, downloads as a PDF and is saved to their medical history.",
+          },
+        ],
+      },
+      {
+        title: { es: "Arquitectura", en: "Architecture" },
+        body: [
+          {
+            es: "Next.js con App Router, React, TypeScript y Tailwind CSS. Supabase maneja la autenticación y la base de datos en PostgreSQL, con seguridad por fila para que cada veterinario vea solo a sus pacientes. jsPDF genera las recetas en el navegador.",
+            en: "Next.js with the App Router, React, TypeScript and Tailwind CSS. Supabase handles authentication and the PostgreSQL database, with row-level security so each vet only sees their own patients. jsPDF builds the prescriptions in the browser.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "asistente-ventas",
+    title: { es: "Asistente de Ventas", en: "Sales Assistant" },
+    summary: {
+      es: "Chat con IA que ayuda a vender: propone estrategias, compara productos en tablas y guarda cada conversación.",
+      en: "An AI chat that helps people sell: it suggests strategies, compares products in tables and saves every conversation.",
+    },
+    year: "2025",
+    role: { es: "Desarrollador full stack", en: "Full-stack developer" },
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "AI SDK",
+      "Google Gemini",
+      "Supabase",
+      "PostgreSQL",
+      "Vercel",
+    ],
+    tags: [{ es: "IA", en: "AI" }, { es: "Ventas", en: "Sales" }],
+    status: "live",
+    featured: false,
+    links: {
+      demo: "https://asistente-de-ventas-inteligente.vercel.app",
+      repo: "https://github.com/jal117ms/AsistenteDeVentasInteligente",
+    },
+    viewsNote: {
+      es: "Capturas del sistema corriendo con una conversación inventada.",
+      en: "Screenshots of the system running with a made-up conversation.",
+    },
+    views: [
+      {
+        id: "chat",
+        title: { es: "Conversación", en: "Conversation" },
+        caption: {
+          es: "El asistente va al grano y usa una tabla cuando hay que comparar productos o precios.",
+          en: "The assistant gets to the point and uses a table when products or prices need comparing.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/asistente/chat.png",
+          width: 1388,
+          height: 868,
+          alt: {
+            es: "Chat donde el asistente compara tres modelos de audífonos en una tabla con precio, batería y para quién es cada uno.",
+            en: "Chat where the assistant compares three headphone models in a table with price, battery life and who each one is for.",
+          },
+        },
+      },
+      {
+        id: "chat-claro",
+        title: { es: "Tema claro", en: "Light theme" },
+        caption: {
+          es: "La misma conversación en el tema claro; cada chat queda guardado en la barra lateral.",
+          en: "The same conversation in the light theme; every chat is saved in the sidebar.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/asistente/chat-claro.png",
+          width: 1388,
+          height: 868,
+          alt: {
+            es: "La conversación en el tema claro, con la lista de chats recientes a la izquierda.",
+            en: "The conversation in the light theme, with the list of recent chats on the left.",
+          },
+        },
+      },
+      {
+        id: "login",
+        title: { es: "Inicio de sesión", en: "Sign-in" },
+        caption: {
+          es: "Cada quien entra con su cuenta y ve solo sus conversaciones.",
+          en: "Everyone signs in with their own account and only sees their own conversations.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/asistente/login.png",
+          width: 1388,
+          height: 868,
+          alt: {
+            es: "Inicio de sesión con correo y contraseña, y una pestaña para crear cuenta.",
+            en: "Sign-in with email and password, plus a tab to create an account.",
+          },
+        },
+      },
+    ],
+    hero: {
+      eyebrow: { es: "IA", en: "AI" },
+      headline: {
+        es: "Un asistente de IA para vender, con respuestas cortas y tablas para comparar.",
+        en: "An AI assistant for selling, with short answers and tables for comparing.",
+      },
+      lede: {
+        es: "Quien vende le cuenta al asistente qué ofrece y recibe estrategias concretas: cómo presentar sus productos, cómo responder objeciones y qué promociones lanzar. Cada conversación queda guardada.",
+        en: "Sellers tell the assistant what they offer and get concrete strategies back: how to present their products, how to handle objections and which promotions to run. Every conversation is saved.",
+      },
+    },
+    highlights: [
+      {
+        label: { es: "Modelo", en: "Model" },
+        value: { es: "Gemini 2.5 Flash Lite", en: "Gemini 2.5 Flash Lite" },
+      },
+      {
+        label: { es: "Respuestas", en: "Answers" },
+        value: { es: "En streaming", en: "Streamed" },
+      },
+      {
+        label: { es: "Periodo", en: "Period" },
+        value: { es: "Diciembre de 2025", en: "December 2025" },
+      },
+    ],
+    sections: [
+      {
+        title: { es: "Qué hace", en: "What it does" },
+        body: [
+          {
+            es: "El asistente se adapta a lo que vende cada usuario, responde corto y usa negritas, listas y tablas para que se lea rápido. Las respuestas llegan en streaming y cada chat se guarda con su historial.",
+            en: "The assistant adapts to whatever each user sells, keeps answers short and uses bold text, lists and tables so they read quickly. Answers are streamed and every chat is saved with its history.",
+          },
+        ],
+      },
+      {
+        title: { es: "Mi parte", en: "My part" },
+        body: [
+          {
+            es: "Partí de una interfaz de chat generada con v0. Sobre ella escribí el prompt del asistente y armé la autenticación y la API del chat, con su middleware y un cliente para la API. También hice el manejo de errores, las tablas en Markdown, el borrado de chats, el tema claro y oscuro y el ajuste para móvil.",
+            en: "I started from a chat interface generated with v0. On top of it I wrote the assistant's prompt and built authentication and the chat API, with its middleware and an API client. I also added error handling, Markdown tables, chat deletion, the light and dark themes and the mobile layout.",
+          },
+        ],
+      },
+      {
+        title: { es: "Arquitectura", en: "Architecture" },
+        body: [
+          {
+            es: "Next.js con App Router y TypeScript. El chat usa el AI SDK con Gemini 2.5 Flash Lite. Supabase guarda usuarios, conversaciones y mensajes, con seguridad por fila para que cada quien vea solo sus chats. Está desplegado en Vercel.",
+            en: "Next.js with the App Router and TypeScript. The chat uses the AI SDK with Gemini 2.5 Flash Lite. Supabase stores users, conversations and messages, with row-level security so each person only sees their own chats. It is deployed on Vercel.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "powerwatch",
+    title: "PowerWatch",
+    summary: {
+      es: "Monitoreo del consumo de luz en tiempo real para empresas: gráficas en vivo, comparación contra el recibo, reportes en PDF y avisos por WhatsApp.",
+      en: "Real-time power monitoring for businesses: live charts, a check against the electricity bill, PDF reports and WhatsApp alerts.",
+    },
+    year: "2024",
+    role: { es: "Desarrollador front-end", en: "Front-end developer" },
+    stack: [
+      "React",
+      "Vite",
+      "React Bootstrap",
+      "Chart.js",
+      "Socket.io",
+      "styled-components",
+      "React PDF",
+      "Node.js",
+      "Express",
+      "TypeScript",
+      "MySQL",
+      "MQTT",
+      "Twilio",
+    ],
+    tags: [{ es: "Energía", en: "Energy" }, { es: "Tiempo real", en: "Real time" }],
+    status: "private",
+    featured: false,
+    viewsNote: {
+      es: "Capturas del sistema corriendo con datos inventados; las lecturas en tiempo real se simularon. Se ocultó el código del sandbox de WhatsApp.",
+      en: "Screenshots of the system running with made-up data; the real-time readings were simulated. The WhatsApp sandbox code was hidden.",
+    },
+    views: [
+      {
+        id: "tiempo-real",
+        title: { es: "Tiempo real", en: "Real time" },
+        caption: {
+          es: "Las lecturas del dispositivo llegan por Socket.io y se dibujan al momento.",
+          en: "The device's readings arrive over Socket.io and are drawn right away.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/powerwatch/tiempo-real.png",
+          width: 1388,
+          height: 868,
+          alt: {
+            es: "Tres gráficas de líneas con las mediciones en tiempo real de corriente, voltaje y amperaje.",
+            en: "Three line charts with real-time current, voltage and amperage readings.",
+          },
+        },
+      },
+      {
+        id: "consumo",
+        title: { es: "Consumo", en: "Usage" },
+        caption: {
+          es: "Los kWh consumidos por mes y por día de la última semana.",
+          en: "The kWh used per month and per day over the last week.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/powerwatch/consumo.png",
+          width: 1388,
+          height: 868,
+          alt: {
+            es: "Gráficas de barras con los kWh consumidos de julio a diciembre y de lunes a domingo.",
+            en: "Bar charts with the kWh used from July to December and from Monday to Sunday.",
+          },
+        },
+      },
+      {
+        id: "comparativa",
+        title: { es: "Contra el recibo", en: "Against the bill" },
+        caption: {
+          es: "Con un periodo y el costo del kWh, calcula lo que debió cobrarse y lo compara con el recibo.",
+          en: "From a period and the price per kWh, it works out what should have been charged and compares it with the bill.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/powerwatch/comparativa.png",
+          width: 1388,
+          height: 868,
+          alt: {
+            es: "Gráfica que compara el costo calculado con el total del recibo, junto al formulario del periodo.",
+            en: "Chart comparing the calculated cost with the bill total, next to the period form.",
+          },
+        },
+      },
+      {
+        id: "reporte",
+        title: { es: "Reporte mensual", en: "Monthly report" },
+        caption: {
+          es: "Clasifica el consumo del mes y estima la probabilidad de daño a partir de las desconexiones y los picos; se descarga en PDF.",
+          en: "It classifies the month's usage and estimates the probability of damage from disconnections and spikes; it downloads as a PDF.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/powerwatch/reporte.png",
+          width: 1388,
+          height: 868,
+          alt: {
+            es: "Reporte de consumo mensual con el tipo de consumo, una tabla de probabilidades y una gráfica de pastel.",
+            en: "Monthly usage report with the usage type, a probability table and a pie chart.",
+          },
+        },
+      },
+      {
+        id: "avisos",
+        title: { es: "Avisos", en: "Alerts" },
+        caption: {
+          es: "Los picos y las desconexiones llegan como avisos en vivo, y el cliente puede suscribirse para recibirlos por WhatsApp.",
+          en: "Spikes and disconnections arrive as live alerts, and the customer can subscribe to get them on WhatsApp.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/powerwatch/avisos.png",
+          width: 1388,
+          height: 868,
+          alt: {
+            es: "Panel de notificaciones con un pico de consumo, una reconexión y las instrucciones para recibir avisos por WhatsApp.",
+            en: "Notifications panel with a usage spike, a reconnection and the steps to get alerts on WhatsApp.",
+          },
+        },
+      },
+      {
+        id: "planes",
+        title: { es: "Planes", en: "Plans" },
+        caption: {
+          es: "Los planes de servicio y los dispositivos a la venta, con el plan actual del cliente.",
+          en: "The service plans and the devices for sale, with the customer's current plan.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/powerwatch/planes.png",
+          width: 1388,
+          height: 868,
+          alt: {
+            es: "Planes mensual y anual con su precio y el plan actual del cliente.",
+            en: "Monthly and yearly plans with their price and the customer's current plan.",
+          },
+        },
+      },
+      {
+        id: "inicio",
+        title: { es: "Inicio", en: "Home" },
+        caption: {
+          es: "La página pública que presenta el servicio a las empresas.",
+          en: "The public page that introduces the service to businesses.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/powerwatch/inicio.png",
+          width: 1388,
+          height: 868,
+          alt: {
+            es: "Portada con el título Control energético sin pérdida de tiempo sobre una foto de una planta industrial.",
+            en: "Landing page with the headline Energy control without wasted time over a photo of an industrial plant.",
+          },
+        },
+      },
+    ],
+    hero: {
+      eyebrow: { es: "Energía", en: "Energy" },
+      headline: {
+        es: "El consumo de luz de una empresa, en tiempo real y contra su recibo.",
+        en: "A company's power use, in real time and checked against its bill.",
+      },
+      lede: {
+        es: "PowerWatch mide el consumo eléctrico con un dispositivo y lo muestra en vivo. Con esos datos, el cliente compara lo que gastó contra su recibo, descarga reportes y recibe avisos cuando hay un pico o una desconexión.",
+        en: "PowerWatch measures power use with a device and shows it live. With that data, customers check what they used against their bill, download reports and get alerts when there is a spike or a disconnection.",
+      },
+    },
+    highlights: [
+      {
+        label: { es: "Equipo", en: "Team" },
+        value: { es: "3 desarrolladores", en: "3 developers" },
+      },
+      {
+        label: { es: "Mis commits", en: "My commits" },
+        value: { es: "25 de 31", en: "25 of 31" },
+      },
+      {
+        label: { es: "Avisos", en: "Alerts" },
+        value: { es: "WhatsApp y correo", en: "WhatsApp and email" },
+      },
+    ],
+    sections: [
+      {
+        title: { es: "Contexto", en: "Context" },
+        body: [
+          {
+            es: "Una empresa paga la luz a fin de mes sin saber qué la gastó ni cuándo. PowerWatch instala un medidor y manda sus lecturas a la nube para verlas en vivo.",
+            en: "A business pays its power bill at the end of the month without knowing what used the power or when. PowerWatch installs a meter and sends its readings to the cloud to see them live.",
+          },
+        ],
+      },
+      {
+        title: { es: "Mi parte", en: "My part" },
+        body: [
+          {
+            es: "Éramos tres y yo hice el frontend: 25 de los 31 commits y casi todo el código del panel. Hice las gráficas en tiempo real, la comparación contra el recibo, el reporte mensual en PDF, los planes y la suscripción a los avisos por WhatsApp. El backend y la conexión con el dispositivo los hicieron mis compañeros.",
+            en: "There were three of us and I built the front end: 25 of the 31 commits and almost all of the dashboard code. I built the real-time charts, the check against the bill, the monthly PDF report, the plans and the WhatsApp alert subscription. My teammates built the back end and the connection to the device.",
+          },
+          {
+            es: "Antes hicimos una primera versión del frontend en TypeScript, donde también hice la mayor parte: 36 de 51 commits.",
+            en: "Before that we built a first version of the front end in TypeScript, where I also did most of the work: 36 of 51 commits.",
+          },
+        ],
+      },
+      {
+        title: { es: "Arquitectura", en: "Architecture" },
+        body: [
+          {
+            es: "El dispositivo publica sus lecturas por MQTT. Un consumidor las recibe y las pasa a las APIs, hechas en TypeScript con arquitectura hexagonal y MySQL. Una de ellas manda los avisos por WhatsApp con Twilio y por correo, y un servidor de Socket.io lleva los datos al panel en vivo.",
+            en: "The device publishes its readings over MQTT. A consumer picks them up and passes them to the APIs, built in TypeScript with a hexagonal architecture and MySQL. One of them sends alerts on WhatsApp through Twilio and by email, and a Socket.io server pushes the data to the dashboard live.",
+          },
+          {
+            es: "El frontend está hecho en React con Vite, Chart.js para las gráficas y React PDF para los reportes.",
+            en: "The front end is built with React and Vite, Chart.js for the charts and React PDF for the reports.",
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: "ardon",
     title: "Ardon",
     summary: {
