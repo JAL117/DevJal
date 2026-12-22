@@ -10,6 +10,7 @@ import { NextProjectCard } from "@/components/projects/project-card";
 import { ProjectCover } from "@/components/projects/project-cover";
 import { ProjectGallery } from "@/components/projects/project-gallery";
 import { ProjectViewer } from "@/components/projects/project-viewer";
+import { actionClass } from "@/components/ui/action";
 import {
   PROJECTS_NOTE,
   coverLayers,
@@ -187,7 +188,7 @@ export default async function ProjectPage({ params }: RouteParams) {
               href={project.links.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex h-12 items-center gap-2 rounded-xl bg-brand px-5 font-medium text-brand-foreground transition-colors hover:bg-brand/85"
+              className={`group ${actionClass()}`}
             >
               {t.demo}
               <ArrowUpRight
@@ -201,7 +202,7 @@ export default async function ProjectPage({ params }: RouteParams) {
               href={project.links.repo}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center rounded-xl border border-border bg-card px-5 font-medium transition-colors hover:bg-accent"
+              className={actionClass({ variant: "secondary" })}
             >
               {t.code}
             </a>
