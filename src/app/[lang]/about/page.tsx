@@ -122,7 +122,7 @@ export async function generateMetadata({
   };
 }
 
-const SECTION = "mx-auto max-w-6xl px-5 sm:px-6";
+const SECTION = "mx-auto max-w-site px-5 sm:px-6";
 const TITLE =
   "text-[clamp(1.9rem,4vw,3rem)] leading-[1.08] font-semibold text-balance";
 

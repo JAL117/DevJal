@@ -12,7 +12,7 @@ const LINKS = [
 export function Footer({ lang }: { lang: Locale }) {
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 text-[15px] sm:flex-row sm:items-start sm:justify-between sm:px-6">
+      <div className="mx-auto flex max-w-site flex-col gap-6 px-5 py-10 text-[15px] sm:flex-row sm:items-start sm:justify-between sm:px-6">
         <div>
           <p className="font-semibold">{siteConfig.name}</p>
           <p className="mt-1 text-muted-foreground">

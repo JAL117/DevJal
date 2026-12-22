@@ -402,7 +402,7 @@ export function JourneyPath() {
 
   return (
     <section className="border-y border-border bg-card">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-site px-5 py-16 sm:px-6 sm:py-20">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <h2 className="text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold text-balance">
             {t.title}

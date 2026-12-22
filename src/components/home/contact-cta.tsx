@@ -18,7 +18,7 @@ export function ContactCTA({ lang }: { lang: Locale }) {
   const t = TEXT[lang];
 
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-6 sm:pb-28">
+    <section className="mx-auto max-w-site px-5 pb-20 sm:px-6 sm:pb-28">
       <div className="rounded-3xl bg-band p-7 text-band-ink sm:p-12">
         <h2 className="max-w-[20ch] text-[clamp(1.9rem,4.4vw,3.25rem)] leading-[1.06] font-semibold text-balance">
           {t.title}
