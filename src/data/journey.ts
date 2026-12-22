@@ -1,7 +1,17 @@
-import type { EmojiName } from "@/components/icons/emoji-3d";
 import type { Localizable } from "@/lib/i18n";
 
 export type StopKind = "estudio" | "trabajo" | "proyecto";
+
+/** El ícono de cada parada; el componente lo convierte en uno de lucide. */
+export type StopIcon =
+  | "graduation"
+  | "laptop"
+  | "pill"
+  | "coffee"
+  | "shield"
+  | "chart"
+  | "wallet"
+  | "bot";
 
 export type Stop = {
   id: string;
@@ -9,7 +19,7 @@ export type Stop = {
   year: string;
   period: string;
   kind: StopKind;
-  emoji: EmojiName;
+  icon: StopIcon;
   detail: string;
   link?: { label: string; href: string };
 };
@@ -22,7 +32,7 @@ export const journey: Localizable<readonly Stop[]> = [
     year: "2022",
     period: { es: "2022 a 2025", en: "2022 to 2025" },
     kind: "estudio",
-    emoji: "graduation-cap",
+    icon: "graduation",
     detail: {
       es: "Estudié Ingeniería en Software en la Universidad Politécnica de Chiapas. De ahí salieron mis primeros proyectos.",
       en: "I studied Software Engineering at the Universidad Politécnica de Chiapas. My first projects came out of it.",
@@ -38,7 +48,7 @@ export const journey: Localizable<readonly Stop[]> = [
     year: "2023",
     period: { es: "2023 a 2024", en: "2023 to 2024" },
     kind: "trabajo",
-    emoji: "laptop",
+    icon: "laptop",
     detail: {
       es: "Empecé como desarrollador front-end: un sistema de pagos y una app de comandas para un restaurante, los dos en React. Después hice pruebas de software como QA.",
       en: "I started as a front-end developer: a payment system and an ordering app for a restaurant, both in React. Then I did software testing as a QA analyst.",
@@ -54,7 +64,7 @@ export const journey: Localizable<readonly Stop[]> = [
     year: "2025",
     period: { es: "Marzo de 2025", en: "March 2025" },
     kind: "proyecto",
-    emoji: "pill",
+    icon: "pill",
     detail: {
       es: "Un algoritmo genético que arma el plan de compra de una farmacia para que el medicamento no falte ni caduque.",
       en: "A genetic algorithm that builds a pharmacy's purchase plan so medicine neither runs out nor expires.",
@@ -70,7 +80,7 @@ export const journey: Localizable<readonly Stop[]> = [
     year: "2025",
     period: { es: "Marzo a agosto de 2025", en: "March to August 2025" },
     kind: "trabajo",
-    emoji: "hot-beverage",
+    icon: "coffee",
     detail: {
       es: "Como freelance lideré un modelo para predecir la calidad del café, del análisis inicial a la entrega.",
       en: "As a freelancer, I led a model that predicts coffee quality, from the first analysis to delivery.",
@@ -86,7 +96,7 @@ export const journey: Localizable<readonly Stop[]> = [
     year: "2025",
     period: "2025",
     kind: "proyecto",
-    emoji: "shield",
+    icon: "shield",
     detail: {
       es: "Una plataforma académica con varios roles y una evaluación formal de seguridad contra OWASP ASVS.",
       en: "An academic platform with several roles and a formal security assessment against OWASP ASVS.",
@@ -102,7 +112,7 @@ export const journey: Localizable<readonly Stop[]> = [
     year: "2025",
     period: { es: "Mediados de 2025", en: "Mid-2025" },
     kind: "proyecto",
-    emoji: "bar-chart",
+    icon: "chart",
     detail: {
       es: "Una web, una app móvil y un modelo que avisa qué estudiantes están en riesgo de dejar la escuela.",
       en: "A web app, a mobile app and a model that flags which students are at risk of dropping out.",
@@ -121,7 +131,7 @@ export const journey: Localizable<readonly Stop[]> = [
       en: "September to December 2025",
     },
     kind: "trabajo",
-    emoji: "money-with-wings",
+    icon: "wallet",
     detail: {
       es: "Mis prácticas profesionales: un sistema de deudas con IA y un chatbot de WhatsApp para planear los pagos.",
       en: "My internship: a debt management system with AI and a WhatsApp chatbot to plan payments.",
@@ -137,7 +147,7 @@ export const journey: Localizable<readonly Stop[]> = [
     year: "2026",
     period: { es: "Enero de 2026 a hoy", en: "January 2026 to today" },
     kind: "trabajo",
-    emoji: "robot",
+    icon: "bot",
     detail: {
       es: "Mi trabajo actual: una plataforma de agentes de IA que atienden clientes por WhatsApp.",
       en: "My current job: a platform of AI agents that serve customers on WhatsApp.",
