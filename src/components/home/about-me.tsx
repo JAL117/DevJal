@@ -22,7 +22,7 @@ export function AboutMe({ lang }: { lang: Locale }) {
   const t = TEXT[lang];
 
   return (
-    <section className="mx-auto grid max-w-6xl gap-8 px-5 pt-20 sm:px-6 sm:pt-28 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+    <section className="mx-auto grid max-w-site gap-8 px-5 pt-20 sm:px-6 sm:pt-28 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
       <div>
         <h2 className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.08] font-semibold text-balance">
           {t.title}

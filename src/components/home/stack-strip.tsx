@@ -111,7 +111,7 @@ export function StackStrip({ lang }: { lang: Locale }) {
 
   return (
     <section className="border-t border-border">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-28">
+      <div className="mx-auto max-w-site px-5 py-20 sm:px-6 sm:py-28">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <div>
             <h2 className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.08] font-semibold text-balance">

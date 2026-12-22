@@ -34,7 +34,7 @@ export function ExperienceSummary({ lang }: { lang: Locale }) {
   return (
     <section
       id="experiencia"
-      className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-28"
+      className="mx-auto max-w-site px-5 py-20 sm:px-6 sm:py-28"
     >
       <h2 className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.08] font-semibold">
         {t.title}

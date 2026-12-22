@@ -38,7 +38,9 @@ export type Project = {
   tags: readonly string[];
   status: ProjectStatus;
   featured: boolean;
-  /** Hecho en un empleo: va en Experiencia, no entre los proyectos. */
+  /** `id` de 1 a 3 vistas para la portada; la primera va al frente. Sin él, las dos primeras vistas. */
+  cover?: readonly string[];
+  /** Hecho en un empleo: su tarjeta lleva la etiqueta «En mi trabajo». */
   fromJob?: boolean;
   views?: readonly ProjectView[];
   viewsNote?: string;
@@ -114,6 +116,7 @@ const projects: Localizable<readonly Project[]> = [
     ],
     status: "private",
     featured: true,
+    cover: ["intervenciones", "riesgo"],
     views: [
       {
         id: "riesgo",
@@ -417,6 +420,7 @@ const projects: Localizable<readonly Project[]> = [
     tags: ["EdTech", "Enterprise", { es: "Seguridad", en: "Security" }],
     status: "private",
     featured: true,
+    cover: ["dashboard", "calificaciones", "docente"],
     viewsNote: {
       es: "La interfaz dice KairoLink porque los dos proyectos comparten la misma plataforma web.",
       en: "The interface says KairoLink because both projects share the same web platform.",
@@ -700,6 +704,7 @@ const projects: Localizable<readonly Project[]> = [
     ],
     status: "private",
     featured: true,
+    cover: ["resultados", "demanda", "principal"],
     views: [
       {
         id: "resultados",
@@ -2422,12 +2427,27 @@ export function getProjects(lang: Locale) {
   return localize<readonly Project[]>(projects, lang);
 }
 
-export function getPersonalProjects(lang: Locale) {
-  return getProjects(lang).filter((p) => !p.fromJob);
+/** Los que van en grande: en la portada del sitio y arriba en `/projects`. */
+export function getFeaturedProjects(lang: Locale) {
+  return getProjects(lang).filter((p) => p.featured);
 }
 
-export function getJobProjects(lang: Locale) {
-  return getProjects(lang).filter((p) => p.fromJob);
+/** Los que van en tarjetas chicas: ni destacados ni con mock-up propio. */
+export function getMoreProjects(lang: Locale) {
+  return getProjects(lang).filter((p) => !p.featured && !p.productDemo);
+}
+
+/** Las vistas de la portada, en orden. Un `id` que no existe es un error de los datos. */
+export function getCoverViews(project: Project): readonly ProjectView[] {
+  const views = project.views ?? [];
+  if (!project.cover) return views.slice(0, 2);
+  return project.cover.map((id) => {
+    const view = views.find((v) => v.id === id);
+    if (!view) {
+      throw new Error(`Vista de portada desconocida: ${project.slug}/${id}`);
+    }
+    return view;
+  });
 }
 
 export function getProjectBySlug(slug: string, lang: Locale) {
