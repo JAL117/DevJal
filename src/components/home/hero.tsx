@@ -6,16 +6,16 @@ import { HeroLines } from "./hero-lines";
 
 const TEXT = {
   es: {
-    title: "Soy José Alberto y convierto ideas en software útil.",
+    title: "Soy José Alberto y construyo productos con IA.",
     intro:
-      "Ingeniero de software full-stack en Chiapas, México. Me gusta llevar un producto de principio a fin: la interfaz, el servidor, la base de datos y la inteligencia artificial.",
+      "Ingeniero de software full-stack en Chiapas, México. Hoy desarrollo agentes de IA que atienden clientes por WhatsApp; antes, plataformas para escuelas y un optimizador para farmacias.",
     projects: "Ver mis proyectos",
     write: "Escríbeme",
   },
   en: {
-    title: "I'm José Alberto, and I turn ideas into useful software.",
+    title: "I'm José Alberto, and I build AI products.",
     intro:
-      "Full-stack software engineer in Chiapas, Mexico. I like taking a product from start to finish: the interface, the server, the database and the artificial intelligence.",
+      "Full-stack software engineer in Chiapas, Mexico. Today I build AI agents that serve customers on WhatsApp; before that, platforms for schools and an optimizer for pharmacies.",
     projects: "See my projects",
     write: "Email me",
   },

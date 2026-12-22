@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 import { LocaleProvider } from "@/components/i18n/locale-provider";
 import { MotionProvider } from "@/components/motion/motion-provider";
@@ -16,6 +17,8 @@ const archivo = Archivo({
   axes: ["wdth"],
   display: "swap",
 });
+
+const SKIP = { es: "Saltar al contenido", en: "Skip to content" };
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
@@ -80,11 +83,20 @@ export default async function RootLayout({
         >
           <LocaleProvider lang={lang}>
             <MotionProvider>
+              <a
+                href="#contenido"
+                className="fixed top-3 left-3 z-50 -translate-y-[200%] rounded-xl bg-brand px-4 py-3 font-medium text-brand-foreground transition-transform focus:translate-y-0"
+              >
+                {SKIP[lang]}
+              </a>
               <Nav />
-              <main className="flex-1">{children}</main>
+              <main id="contenido" tabIndex={-1} className="flex-1 outline-none">
+                {children}
+              </main>
               <Footer lang={lang} />
             </MotionProvider>
           </LocaleProvider>
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>

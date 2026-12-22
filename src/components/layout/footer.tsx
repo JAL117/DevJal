@@ -1,6 +1,8 @@
 import type { Locale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site-config";
 
+const CODE = { es: "Código de este sitio", en: "This site's code" };
+
 const LINKS = [
   { label: siteConfig.email, href: `mailto:${siteConfig.email}` },
   { label: "GitHub", href: siteConfig.socials.github },
@@ -19,7 +21,11 @@ export function Footer({ lang }: { lang: Locale }) {
           </p>
         </div>
         <ul className="flex flex-wrap gap-x-6 gap-y-2 text-muted-foreground">
-          {LINKS.map((link) => (
+          {[
+            ...LINKS,
+            // El repo es público: sirve de muestra de cómo programo.
+            { label: CODE[lang], href: siteConfig.repo },
+          ].map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
