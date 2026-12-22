@@ -158,6 +158,7 @@ export const experience: Localizable<readonly Experience[]> = [
       },
     ],
     early: true,
+    href: "/projects/ardon",
   },
   {
     company: "CVM",

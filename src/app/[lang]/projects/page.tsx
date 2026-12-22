@@ -10,19 +10,19 @@ const TEXT = {
   es: {
     metaTitle: "Proyectos",
     metaDescription:
-      "Proyectos de educación, machine learning, seguridad y optimización.",
+      "Proyectos de educación, machine learning, seguridad, optimización y sistemas para negocios.",
     title: "Mis proyectos",
     intro:
-      "Dos plataformas para escuelas y un optimizador para farmacias. Cada uno empezó con un problema concreto.",
+      "Dos plataformas para escuelas, un optimizador para farmacias y dos sistemas para negocios: el cobro de una financiera y las comandas de un restaurante. Cada uno empezó con un problema concreto.",
     atWork: "En mi trabajo",
   },
   en: {
     metaTitle: "Projects",
     metaDescription:
-      "Projects in education, machine learning, security and optimization.",
+      "Projects in education, machine learning, security, optimization and business systems.",
     title: "My projects",
     intro:
-      "Two platforms for schools and an optimizer for pharmacies. Each one started with a specific problem.",
+      "Two platforms for schools, an optimizer for pharmacies and two business systems: collections for a lender and orders for a restaurant. Each one started with a specific problem.",
     atWork: "At work",
   },
 };

@@ -1338,6 +1338,250 @@ const projects: Localizable<readonly Project[]> = [
     ],
   },
   {
+    slug: "ardon",
+    title: "Ardon",
+    summary: {
+      es: "App web de comandas para un restaurante: el mesero toma el pedido, la cocina avisa cuando está listo y la administración sigue las ventas del día.",
+      en: "An order-taking web app for a restaurant: the waiter takes the order, the kitchen says when it is ready and management follows the day's sales.",
+    },
+    year: "2023",
+    role: { es: "Desarrollador front-end", en: "Front-end developer" },
+    stack: [
+      "React",
+      "Vite",
+      "React Bootstrap",
+      "React Router",
+      "Axios",
+      "Chart.js",
+      "Socket.io",
+      "SweetAlert2",
+      "Framer Motion",
+      "Node.js",
+      "Express",
+      "MongoDB",
+    ],
+    tags: [{ es: "Restaurantes", en: "Restaurants" }, { es: "Tiempo real", en: "Real time" }],
+    status: "private",
+    featured: false,
+    viewsNote: {
+      es: "Capturas del sistema corriendo con datos inventados: el menú, los pedidos, las ventas y los empleados no son reales.",
+      en: "Screenshots of the system running with made-up data: the menu, orders, sales and staff are not real.",
+    },
+    views: [
+      {
+        id: "comanda",
+        title: { es: "Tomar un pedido", en: "Taking an order" },
+        caption: {
+          es: "El mesero elige los platillos por categoría y arma la comanda: mesa, notas para la cocina y total.",
+          en: "The waiter picks dishes by category and builds the order: table, notes for the kitchen and total.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/ardon/comanda.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Platillos de la categoría Tlayuda junto a una comanda para la mesa 4 con tres productos y un total de $575.",
+            en: "Dishes from the Tlayuda category next to an order for table 4 with three items and a $575 total.",
+          },
+        },
+      },
+      {
+        id: "cocina",
+        title: { es: "Cocina", en: "Kitchen" },
+        caption: {
+          es: "La cocina ve las órdenes por preparar, separadas entre sucursal y a domicilio. Al marcar una como lista, la sucursal recibe el aviso al momento.",
+          en: "The kitchen sees the orders to prepare, split between dine-in and delivery. When it marks one as ready, the restaurant floor gets the notice right away.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/ardon/cocina.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Órdenes de sucursal con número de mesa y órdenes a domicilio, cada una con sus productos y notas.",
+            en: "Dine-in orders with their table number and delivery orders, each with its items and notes.",
+          },
+        },
+      },
+      {
+        id: "envios",
+        title: { es: "Envíos", en: "Deliveries" },
+        caption: {
+          es: "El repartidor ve qué lleva cada orden y cuánto cobrar, consulta el nombre y la dirección del cliente y confirma la entrega.",
+          en: "The delivery driver sees what each order carries and how much to collect, checks the customer's name and address and confirms the delivery.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/ardon/envios.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Dos órdenes a domicilio con sus productos, notas y total a pagar.",
+            en: "Two delivery orders with their items, notes and total due.",
+          },
+        },
+      },
+      {
+        id: "ventas",
+        title: { es: "Ventas del día", en: "Daily sales" },
+        caption: {
+          es: "La administración ve cuántas órdenes hubo y cuánto se vendió en el día, las ventas de la semana y qué categorías se venden más.",
+          en: "Management sees how many orders came in and how much was sold that day, the week's sales and which categories sell most.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/ardon/ventas.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Panel con 8 órdenes y $2765 en ventas del día, una gráfica de barras con las ventas de la semana y una de pastel por categoría.",
+            en: "Dashboard with 8 orders and $2765 in sales for the day, a bar chart of the week's sales and a pie chart by category.",
+          },
+        },
+      },
+      {
+        id: "historial",
+        title: { es: "Historial", en: "Order history" },
+        caption: {
+          es: "El historial busca los pedidos de una fecha y suma lo que se vendió ese día.",
+          en: "The history finds the orders from a given date and adds up what was sold that day.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/ardon/historial.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Tabla de pedidos del 24 de noviembre de 2023 con su total, si fue a domicilio, el cliente y los productos.",
+            en: "Table of orders from November 24, 2023 with their total, whether they were delivered, the customer and the items.",
+          },
+        },
+      },
+      {
+        id: "menu",
+        title: { es: "Menú", en: "Menu" },
+        caption: {
+          es: "La administración edita el menú: agrega y borra categorías y platillos, y cambia precios.",
+          en: "Management edits the menu: it adds and removes categories and dishes, and changes prices.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/ardon/menu.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Platillos de la categoría Tlayuda con botones para cambiar el precio o borrarlos, y botones para agregar una categoría o un platillo.",
+            en: "Dishes from the Tlayuda category with buttons to change their price or remove them, and buttons to add a category or a dish.",
+          },
+        },
+      },
+      {
+        id: "empleados",
+        title: { es: "Empleados", en: "Staff" },
+        caption: {
+          es: "La tabla de empleados con su rol. La administración edita sus datos o los da de baja.",
+          en: "The staff table with each person's role. Management edits their details or removes them.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/ardon/empleados.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Tabla de cuatro empleados con teléfono, dirección y rol.",
+            en: "Table of four staff members with phone, address and role.",
+          },
+        },
+      },
+      {
+        id: "login",
+        title: { es: "Inicio de sesión", en: "Sign-in" },
+        caption: {
+          es: "Cada quien entra con su usuario y ve solo las pantallas de su rol.",
+          en: "Everyone signs in with their own user and only sees the screens for their role.",
+        },
+        note: CAPTURE_NOTE,
+        image: {
+          src: "/projects/ardon/login.png",
+          width: 1389,
+          height: 868,
+          alt: {
+            es: "Inicio de sesión con usuario y contraseña junto a una foto de comida.",
+            en: "Sign-in with username and password next to a photo of food.",
+          },
+        },
+      },
+    ],
+    hero: {
+      eyebrow: { es: "Restaurantes", en: "Restaurants" },
+      headline: {
+        es: "Las comandas de un restaurante, del mesero a la cocina y de vuelta.",
+        en: "A restaurant's orders, from the waiter to the kitchen and back.",
+      },
+      lede: {
+        es: "Ardon es una cenaduría que atiende en su local y a domicilio. Hicimos una app web para que el mesero tome el pedido, la cocina avise cuando está listo y la administración sepa cuánto se vendió.",
+        en: "Ardon is a restaurant that serves on site and delivers. We built a web app so the waiter can take the order, the kitchen can say when it is ready and management knows how much was sold.",
+      },
+    },
+    highlights: [
+      {
+        label: { es: "Equipo", en: "Team" },
+        value: { es: "3 desarrolladores", en: "3 developers" },
+      },
+      {
+        label: { es: "Mis commits", en: "My commits" },
+        value: { es: "41 de 71", en: "41 of 71" },
+      },
+      {
+        label: { es: "Periodo", en: "Period" },
+        value: { es: "Septiembre a diciembre de 2023", en: "September to December 2023" },
+      },
+    ],
+    sections: [
+      {
+        title: { es: "Contexto", en: "Context" },
+        body: [
+          {
+            es: "Cada orden pasa por varias manos: el mesero la toma, la cocina la prepara y, si es a domicilio, el repartidor la lleva. Al cierre, la administración necesita saber cuánto se vendió.",
+            en: "Each order goes through several hands: the waiter takes it, the kitchen prepares it and, for deliveries, the driver takes it out. At closing time, management needs to know how much was sold.",
+          },
+        ],
+      },
+      {
+        title: { es: "Mi parte", en: "My part" },
+        body: [
+          {
+            es: "Fui uno de los tres desarrolladores del frontend. Armé su base: el enrutamiento, los layouts y el menú de navegación con permisos por rol. También hice el registro de usuarios, los contadores del panel de ventas, las tarjetas de platillos y el aviso que llega a la sucursal cuando la cocina termina una orden.",
+            en: "I was one of the three front-end developers. I set up its base: the routing, the layouts and the navigation menu with role-based permissions. I also built the user sign-up, the sales dashboard counters, the dish cards and the notice the floor gets when the kitchen finishes an order.",
+          },
+          {
+            es: "Hice 41 de los 71 commits. Las pantallas de cocina y envíos, la comanda, las gráficas, el historial y la edición del menú las hizo otro compañero; en las gráficas, yo ajusté los colores y las etiquetas.",
+            en: "I made 41 of the 71 commits. The kitchen and delivery screens, the order form, the charts, the history and the menu editing were built by a teammate; on the charts, I tuned the colors and labels.",
+          },
+        ],
+      },
+      {
+        title: { es: "Cada quien ve lo suyo", en: "Everyone sees their own part" },
+        body: [
+          {
+            es: "El mesero toma pedidos y ve las órdenes de la sucursal; la cocina, las órdenes por preparar; el repartidor, los envíos. La administración ve todo y además el panel de ventas, los empleados y el menú.",
+            en: "The waiter takes orders and sees the dine-in orders; the kitchen, the orders to prepare; the driver, the deliveries. Management sees everything, plus the sales dashboard, the staff and the menu.",
+          },
+        ],
+      },
+      {
+        title: { es: "Arquitectura", en: "Architecture" },
+        body: [
+          {
+            es: "Frontend en React con Vite, React Bootstrap y React Router; Chart.js para las gráficas, SweetAlert2 para los avisos y Framer Motion para las transiciones. Backend en Node.js con Express y MongoDB, y Socket.io para los avisos en tiempo real.",
+            en: "React front end with Vite, React Bootstrap and React Router; Chart.js for the charts, SweetAlert2 for alerts and Framer Motion for transitions. Node.js back end with Express and MongoDB, and Socket.io for the real-time notices.",
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: "cvm",
     title: "CVM",
     summary: {
@@ -1363,7 +1607,6 @@ const projects: Localizable<readonly Project[]> = [
     tags: [{ es: "Fintech", en: "Fintech" }, { es: "Microcréditos", en: "Microcredit" }],
     status: "private",
     featured: false,
-    fromJob: true,
     viewsNote: {
       es: "Capturas del sistema corriendo con datos inventados. Las fotos de personas del sistema original se cambiaron por un fondo azul.",
       en: "Screenshots of the system running with made-up data. The photos of people in the original system were replaced with a blue background.",
