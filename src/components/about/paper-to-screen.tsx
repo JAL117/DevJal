@@ -10,12 +10,19 @@ import {
   useTransform,
   type AnimationPlaybackControls,
 } from "framer-motion";
-import { Caveat } from "next/font/google";
+import localFont from "next/font/local";
 import { Check, ChevronsLeftRight, Clock } from "lucide-react";
 import { useLocale } from "@/components/i18n/locale-provider";
 import { cn } from "@/lib/utils";
 
-const handwriting = Caveat({ subsets: ["latin"], weight: ["500", "700"] });
+// Caveat va en el repo (licencia en `fonts/OFL.txt`): el build ya no la descarga de Google Fonts, que falló en un
+// deploy a producción. Es la versión variable del subconjunto latin (cubre todo el español). Se declara del 500 al 700,
+// como se cargaba antes: un texto en 400 se sigue viendo en 500.
+const handwriting = localFont({
+  src: "./fonts/caveat-latin.woff2",
+  weight: "500 700",
+  display: "swap",
+});
 
 /** Un ejemplo inventado: los pedidos de café de una semana. */
 const TEXT = {
