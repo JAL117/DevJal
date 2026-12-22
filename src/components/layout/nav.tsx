@@ -7,6 +7,7 @@ import { Languages, Menu, X } from "lucide-react";
 import { localeHref, stripLocale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site-config";
 import { LanguageLink, OTHER_LANGUAGE } from "@/components/i18n/language-link";
+import { PaletteTrigger } from "@/components/command/command-palette";
 import { useLocale } from "@/components/i18n/locale-provider";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { GithubIcon, LinkedinIcon } from "@/components/icons/brand";
@@ -96,6 +97,7 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-1.5">
+          <PaletteTrigger className="mr-1 hidden lg:inline-flex" />
           {SOCIALS.map(({ label, href, Icon }) => (
             <a
               key={label}
@@ -103,9 +105,9 @@ export function Nav() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="hidden size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:inline-flex"
+              className="group hidden size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:inline-flex"
             >
-              <Icon className="size-4" />
+              <Icon className="size-4 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-8" />
             </a>
           ))}
           <LanguageLink className="hidden size-10 items-center justify-center rounded-full border border-border bg-background/60 text-sm font-semibold text-muted-foreground transition-colors hover:border-foreground/20 hover:bg-accent hover:text-foreground md:inline-flex">

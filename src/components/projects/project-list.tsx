@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import type { Project } from "@/data/projects";
 import { localeHref, type Locale } from "@/lib/i18n";
 
@@ -18,9 +19,12 @@ export function ProjectList({
             className="group grid gap-3 py-8 md:grid-cols-[15rem_1fr] md:gap-10"
           >
             <div>
-              <h3 className="text-xl font-semibold underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-electric">
-                {project.title}
-              </h3>
+              {/* El título viaja hasta el encabezado de su página. */}
+              <ViewTransition name={`proyecto-${project.slug}`}>
+                <h3 className="text-xl font-semibold underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-electric">
+                  {project.title}
+                </h3>
+              </ViewTransition>
               <p className="mt-1 text-muted-foreground">{project.year}</p>
             </div>
             <div>

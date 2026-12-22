@@ -399,6 +399,27 @@
   overflow-clip-margin: 1.5rem;
 }
 
+/* Paleta de comandos (⌘K) */
+.paleta::backdrop {
+  background: color-mix(in oklab, var(--background) 70%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+/* Transiciones entre páginas: el título de un proyecto viaja de la lista a su página. */
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
 /* Visor de capturas */
 .visor::backdrop {
   background: color-mix(in oklab, var(--background) 88%, transparent);

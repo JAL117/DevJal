@@ -3,6 +3,8 @@ import { Archivo } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 import { LocaleProvider } from "@/components/i18n/locale-provider";
+import { CommandPalette } from "@/components/command/command-palette";
+import { getProjects } from "@/data/projects";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { Nav } from "@/components/layout/nav";
@@ -94,6 +96,12 @@ export default async function RootLayout({
                 {children}
               </main>
               <Footer lang={lang} />
+              <CommandPalette
+                projects={getProjects(lang).map(({ slug, title }) => ({
+                  slug,
+                  title,
+                }))}
+              />
             </MotionProvider>
           </LocaleProvider>
           <Analytics />

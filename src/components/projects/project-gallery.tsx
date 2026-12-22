@@ -322,9 +322,12 @@ function Lightbox({
         type="button"
         aria-label={t.close}
         onClick={() => onChange(null)}
-        className="fixed top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full border border-border bg-card transition-colors hover:bg-accent sm:top-5 sm:right-5"
+        className="group fixed top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full border border-border bg-card transition-colors hover:bg-accent sm:top-5 sm:right-5"
       >
-        <X className="size-5" aria-hidden />
+        <X
+          className="size-5 transition-transform duration-300 group-hover:rotate-90"
+          aria-hidden
+        />
       </button>
       <button
         type="button"
