@@ -11,7 +11,6 @@ import { Portrait } from "@/components/about/portrait";
 import { ProductLayers } from "@/components/about/product-layers";
 import { ScrollText } from "@/components/about/scroll-text";
 import { ContactCTA } from "@/components/home/contact-cta";
-import { FadeIn, StaggerContainer } from "@/components/motion/fade-in";
 
 const TEXT = {
   es: {
@@ -176,31 +175,28 @@ export default async function AboutPage({ params }: LocaleParams) {
       </section>
 
       <section className={`${SECTION} pt-20 sm:pt-28`}>
-        <FadeIn y={24}>
+        <div>
           <h2 className={TITLE}>{t.howIWork}</h2>
-        </FadeIn>
-        <StaggerContainer
-          as="ul"
-          className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10"
-        >
+        </div>
+        <ul className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
           {t.principles.map((item) => (
-            <FadeIn as="li" y={24} key={item.title}>
+            <li key={item.title}>
               <h3 className="text-xl font-semibold">{item.title}</h3>
               <p className="mt-2.5 leading-relaxed text-pretty text-muted-foreground">
                 {item.text}
               </p>
-            </FadeIn>
+            </li>
           ))}
-        </StaggerContainer>
+        </ul>
         <div className="mt-14 sm:mt-20">
           <ProductLayers />
         </div>
       </section>
 
       <section className={`${SECTION} pt-24 sm:pt-32`}>
-        <FadeIn y={24}>
+        <div>
           <h2 className={TITLE}>{t.experience}</h2>
-        </FadeIn>
+        </div>
         <div className="mt-12">
           <ExperienceTimeline />
         </div>
@@ -209,7 +205,7 @@ export default async function AboutPage({ params }: LocaleParams) {
       <section
         className={`${SECTION} grid gap-10 pt-24 sm:pt-32 lg:grid-cols-[1fr_1.6fr] lg:gap-16`}
       >
-        <FadeIn y={24} className="lg:sticky lg:top-24 lg:self-start">
+        <div className="lg:sticky lg:top-24 lg:self-start">
           <h2 className={TITLE}>{t.education}</h2>
           <div className="mt-8 flex gap-4">
             <span
@@ -228,7 +224,7 @@ export default async function AboutPage({ params }: LocaleParams) {
               </p>
             </div>
           </div>
-        </FadeIn>
+        </div>
         <div>
           <h3 className="mb-5 text-xl font-semibold lg:mt-3">
             {t.certifications}
@@ -238,13 +234,13 @@ export default async function AboutPage({ params }: LocaleParams) {
       </section>
 
       <section className={`${SECTION} py-24 sm:py-32`}>
-        <FadeIn y={24}>
+        <div>
           <h2 className={TITLE}>{t.offWork}</h2>
-        </FadeIn>
+        </div>
         <div className="mt-10 grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-          <StaggerContainer as="ul" className="space-y-9">
+          <ul className="space-y-9">
             {t.outside.map(({ Icon, title, text }) => (
-              <FadeIn as="li" y={24} key={title} className="flex gap-5">
+              <li key={title} className="flex gap-5">
                 <Icon
                   className="mt-0.5 size-7 shrink-0 text-brand"
                   strokeWidth={1.6}
@@ -256,12 +252,12 @@ export default async function AboutPage({ params }: LocaleParams) {
                     {text}
                   </p>
                 </div>
-              </FadeIn>
+              </li>
             ))}
-          </StaggerContainer>
-          <FadeIn y={28}>
+          </ul>
+          <div>
             <PaperToScreen />
-          </FadeIn>
+          </div>
         </div>
       </section>
 

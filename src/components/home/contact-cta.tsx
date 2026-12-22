@@ -1,6 +1,5 @@
 import type { Locale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site-config";
-import { FadeIn } from "@/components/motion/fade-in";
 
 const TEXT = {
   es: {
@@ -20,7 +19,7 @@ export function ContactCTA({ lang }: { lang: Locale }) {
 
   return (
     <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-6 sm:pb-28">
-      <FadeIn y={32} className="rounded-3xl bg-band p-7 text-band-ink sm:p-12">
+      <div className="rounded-3xl bg-band p-7 text-band-ink sm:p-12">
         <h2 className="max-w-[20ch] text-[clamp(1.9rem,4.4vw,3.25rem)] leading-[1.06] font-semibold text-balance">
           {t.title}
         </h2>
@@ -30,7 +29,7 @@ export function ContactCTA({ lang }: { lang: Locale }) {
         <div className="mt-9 flex flex-wrap gap-3">
           <a
             href={`mailto:${siteConfig.email}`}
-            className="inline-flex min-h-12 items-center rounded-xl bg-electric px-5 font-medium break-all text-electric-ink transition-opacity hover:opacity-90 focus-visible:ring-electric focus-visible:ring-offset-band"
+            className="inline-flex min-h-12 items-center rounded-xl bg-brand px-5 font-medium break-all text-brand-foreground transition-opacity hover:opacity-90 focus-visible:ring-electric focus-visible:ring-offset-band"
           >
             {siteConfig.email}
           </a>
@@ -43,7 +42,7 @@ export function ContactCTA({ lang }: { lang: Locale }) {
             LinkedIn
           </a>
         </div>
-      </FadeIn>
+      </div>
     </section>
   );
 }
