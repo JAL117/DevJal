@@ -93,7 +93,7 @@ const projects: Localizable<readonly Project[]> = [
       en: "A web app, a mobile app and a model that spots students at risk of dropping out, based on 9 academic indicators.",
     },
     year: "2025",
-    role: "Full-stack developer & ML",
+    role: { es: "Líder de proyecto, web y app", en: "Project lead, web and mobile" },
     stack: [
       "React 19",
       "Vite",
@@ -307,6 +307,23 @@ const projects: Localizable<readonly Project[]> = [
             es: "Se diseñó como producto formal con modelo de negocio (Canvas, ficha técnica, resumen ejecutivo) y arquitectura cross-platform: la web es donde se orquesta, el móvil donde se capturan los datos del día a día, y el modelo ML donde se transforma eso en un score accionable.",
             en: "It was designed as a full product, with a business model (Canvas, spec sheet, executive summary) and a cross-platform architecture: the web app is where everything is coordinated, the mobile app is where day-to-day data is captured, and the ML model turns that into a score people can act on.",
           },
+          {
+            es: "En una encuesta que hicimos al personal docente, el 73.6% dijo que le cuesta identificar a tiempo a un estudiante en riesgo, y todos consideraron útil un sistema que lo hiciera de forma automática.",
+            en: "In a survey we ran with teaching staff, 73.6% said it's hard to spot at-risk students in time, and every respondent found an automated system useful.",
+          },
+        ],
+      },
+      {
+        title: { es: "Mi parte", en: "My part" },
+        body: [
+          {
+            es: "Fui el líder del proyecto en un equipo de cuatro personas. Hice la web en React, buena parte de la app en Flutter y el análisis de datos.",
+            en: "I led the project in a team of four. I built the React web app, a good part of the Flutter app and the data analysis.",
+          },
+          {
+            es: "El backend lo construyó un compañero, otro trabajó conmigo en la app y uno más llevó el marketing.",
+            en: "One teammate built the backend, another worked with me on the app and a third handled marketing.",
+          },
         ],
       },
       {
@@ -323,6 +340,19 @@ const projects: Localizable<readonly Project[]> = [
           {
             es: "El modelo vive detrás de una API Flask (`/predict`, `/health`) con el modelo persistido (`joblib`), escalador previo y parámetros en JSON versionado. Web y móvil consumen predicciones por HTTP; la respuesta incluye matrícula, score de anomalía, porcentaje de riesgo, categoría y timestamp.",
             en: "The model lives behind a Flask API (`/predict`, `/health`) with the persisted model (`joblib`), its scaler and its parameters in versioned JSON. Web and mobile get predictions over HTTP; each response includes student ID, anomaly score, risk percentage, category and timestamp.",
+          },
+        ],
+      },
+      {
+        title: { es: "Lo que descartamos y por qué", en: "What we ruled out, and why" },
+        body: [
+          {
+            es: "Elegimos KNN porque cada predicción se explica con los estudiantes más parecidos, y eso un docente lo entiende. Descartamos Isolation Forest por ser una caja negra difícil de explicar, y One-Class SVM porque pedía más ajuste y era menos intuitivo.",
+            en: "We chose KNN because each prediction can be explained by the most similar students, which a teacher understands. We ruled out Isolation Forest because it's a black box that's hard to explain, and One-Class SVM because it needed more tuning and was less intuitive.",
+          },
+          {
+            es: "Para el backend elegimos microservicios en lugar de un monolito, para escalar cada parte por separado y aislar las fallas. El costo fue una configuración inicial más compleja.",
+            en: "For the backend we chose microservices over a monolith, to scale each part separately and isolate failures. The cost was a more complex initial setup.",
           },
         ],
       },
@@ -894,6 +924,8 @@ const projects: Localizable<readonly Project[]> = [
       "Gemini",
       "Tailwind CSS",
       "Tiptap",
+      "Stripe",
+      "Upstash QStash",
       "FFmpeg",
       "Vercel Flags",
     ],

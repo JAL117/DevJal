@@ -1,15 +1,18 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Award } from "lucide-react";
+import { Award, ExternalLink } from "lucide-react";
 import { useLocale } from "@/components/i18n/locale-provider";
 import { certifications, type Certification } from "@/data/experience";
 import { localize } from "@/lib/i18n";
 
+const VERIFY = { es: "Ver credencial", en: "View credential" };
+
 export function Certifications() {
+  const lang = useLocale();
   const items = localize<readonly Certification[]>(
     certifications,
-    useLocale(),
+    lang,
   );
 
   return (
@@ -46,6 +49,21 @@ export function Certifications() {
             <p className="mt-1 text-sm text-muted-foreground">
               {item.issuer}, {item.year}
             </p>
+            {item.href ? (
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-2 inline-flex items-center gap-1 text-sm font-medium text-brand underline decoration-brand/40 underline-offset-4 hover:decoration-brand"
+              >
+                {VERIFY[lang]}
+                <span className="sr-only">: {item.name}</span>
+                <ExternalLink
+                  aria-hidden
+                  className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </a>
+            ) : null}
           </div>
         </motion.li>
       ))}

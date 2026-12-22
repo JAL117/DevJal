@@ -30,6 +30,21 @@ export const journey: Localizable<readonly Stop[]> = [
     },
   },
   {
+    id: "primeros-trabajos",
+    name: { es: "Primeros trabajos", en: "First jobs" },
+    year: "2023",
+    period: { es: "2023 a 2024", en: "2023 to 2024" },
+    kind: "trabajo",
+    detail: {
+      es: "Empecé como desarrollador front-end: un sistema de pagos y una app de comandas para un restaurante, los dos en React. Después hice pruebas de software como QA.",
+      en: "I started as a front-end developer: a payment system and an ordering app for a restaurant, both in React. Then I did software testing as a QA analyst.",
+    },
+    link: {
+      label: { es: "Ver mi experiencia", en: "See my experience" },
+      href: "/about",
+    },
+  },
+  {
     id: "pharmaoptigen",
     name: "PharmaOptiGen",
     year: "2025",
