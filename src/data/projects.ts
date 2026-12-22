@@ -40,7 +40,7 @@ export type Project = {
   featured: boolean;
   /** `id` de 1 a 3 vistas para la portada; la primera va al frente. Sin él, las dos primeras vistas. */
   cover?: readonly string[];
-  /** Hecho en un empleo: va en Experiencia, no entre los proyectos. */
+  /** Hecho en un empleo: su tarjeta lleva la etiqueta «En mi trabajo». */
   fromJob?: boolean;
   views?: readonly ProjectView[];
   viewsNote?: string;
@@ -2425,14 +2425,6 @@ const projects: Localizable<readonly Project[]> = [
 
 export function getProjects(lang: Locale) {
   return localize<readonly Project[]>(projects, lang);
-}
-
-export function getPersonalProjects(lang: Locale) {
-  return getProjects(lang).filter((p) => !p.fromJob);
-}
-
-export function getJobProjects(lang: Locale) {
-  return getProjects(lang).filter((p) => p.fromJob);
 }
 
 /** Los que van en grande: en la portada del sitio y arriba en `/projects`. */

@@ -380,25 +380,6 @@
   animation: barra-progreso 1.6s ease-in-out infinite alternate;
 }
 
-/* Fila de capturas: se desvanece en las orillas */
-.tira {
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 1.25rem,
-    black calc(100% - 1.25rem),
-    transparent
-  );
-}
-
-/* El navegador no dibuja las capturas que quedan fuera de la pantalla */
-.captura {
-  content-visibility: auto;
-  overflow-clip-margin: 1.5rem;
-}
-
 /* Paleta de comandos (⌘K) */
 .paleta::backdrop {
   background: color-mix(in oklab, var(--background) 70%, transparent);
