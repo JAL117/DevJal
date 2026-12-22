@@ -4,11 +4,13 @@ export const siteConfig = {
   role: { es: "Ingeniero de software", en: "Software engineer" },
   location: { es: "Chiapas, México", en: "Chiapas, Mexico" },
   tagline: {
-    es: "Ingeniero de software full-stack. Convierto ideas en software útil: la interfaz, el servidor, la base de datos y la inteligencia artificial.",
-    en: "Full-stack software engineer. I turn ideas into useful software: the interface, the server, the database and the artificial intelligence.",
+    es: "Ingeniero de software full-stack. Construyo productos con inteligencia artificial de punta a punta: la interfaz, el servidor, la base de datos y los modelos.",
+    en: "Full-stack software engineer. I build AI products end to end: the interface, the server, the database and the models.",
   },
   email: "jagvms117@gmail.com",
   url: "https://dev-jal.vercel.app",
+  /** El código de este sitio. */
+  repo: "https://github.com/JAL117/DevJal",
   socials: {
     github: "https://github.com/JAL117",
     linkedin: "https://www.linkedin.com/in/jal117/",
