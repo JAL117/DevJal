@@ -1,3 +1,4 @@
+import { Database, MessagesSquare, PanelsTopLeft, Sparkles } from "lucide-react";
 import { TECH_LOGOS } from "@/components/icons/tech-logos";
 import { localize, type Locale, type Localizable } from "@/lib/i18n";
 
@@ -106,22 +107,29 @@ const ALSO: Localizable<readonly Group[]> = [
   },
 ];
 
+/** Un ícono por grupo, en el mismo orden que `DAILY`. */
+const DAILY_ICONS = [PanelsTopLeft, Database, Sparkles, MessagesSquare] as const;
+
+const TILE = "rounded-3xl border border-border bg-card p-7 sm:p-8";
+
+/** En bento: la tarjeta principal con los logos ocupa dos filas; cada grupo de todos los días, una tarjeta. */
 export function StackStrip({ lang }: { lang: Locale }) {
   const t = TEXT[lang];
 
   return (
     <section className="border-t border-border">
       <div className="mx-auto max-w-site px-5 py-20 sm:px-6 sm:py-28">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-          <div>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
+          <div className={`${TILE} flex flex-col md:col-span-2 lg:col-span-4 lg:row-span-2`}>
             <h2 className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.08] font-semibold text-balance">
               {t.title}
             </h2>
             <p className="mt-3 text-muted-foreground">{t.daily}</p>
-            <ul aria-label={t.logos} className="mt-8 flex flex-wrap gap-x-2.5 gap-y-4">
+            {/* Los logos van al fondo de la tarjeta: arriba el título, abajo con qué. */}
+            <ul aria-label={t.logos} className="mt-8 flex flex-wrap gap-x-2.5 gap-y-4 lg:mt-auto lg:pt-8">
               {TECH_LOGOS.map((logo) => (
                 <li key={logo.name} className="group flex w-14 flex-col items-center gap-2">
-                  <span className="grid size-14 place-items-center rounded-2xl border border-border bg-card text-muted-foreground transition-colors duration-200 group-hover:border-brand group-hover:text-foreground">
+                  <span className="grid size-14 place-items-center rounded-2xl border border-border bg-background text-muted-foreground transition-colors duration-200 group-hover:border-brand group-hover:text-foreground">
                     <svg
                       viewBox="0 0 24 24"
                       aria-hidden
@@ -135,33 +143,40 @@ export function StackStrip({ lang }: { lang: Locale }) {
               ))}
             </ul>
           </div>
-          <dl className="space-y-6">
-            {localize<readonly Group[]>(DAILY, lang).map((group) => (
-              <div key={group.label} className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-6">
-                <dt className="font-semibold">{group.label}</dt>
-                <dd className="leading-relaxed text-muted-foreground">{group.items}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div className="mt-16 grid gap-8 border-t border-border pt-12 sm:mt-20 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-          <div>
-            <h3 className="text-2xl font-semibold">{t.alsoTitle}</h3>
-            <p className="mt-3 max-w-[40ch] leading-relaxed text-pretty text-muted-foreground">
-              {t.alsoNote}
-            </p>
-          </div>
-          <dl className="grid gap-x-10 gap-y-5 sm:grid-cols-2">
-            {localize<readonly Group[]>(ALSO, lang).map((group) => (
-              <div key={group.label}>
-                <dt className="text-[15px] font-semibold">{group.label}</dt>
-                <dd className="mt-1 text-[15px] leading-relaxed text-muted-foreground">
+          {localize<readonly Group[]>(DAILY, lang).map((group, i) => {
+            const Icon = DAILY_ICONS[i % DAILY_ICONS.length];
+            return (
+              <div key={group.label} className={`${TILE} lg:col-span-4`}>
+                <span className="grid size-11 place-items-center rounded-xl bg-brand-muted text-brand">
+                  <Icon className="size-5" aria-hidden />
+                </span>
+                <h3 className="mt-5 text-lg font-semibold">{group.label}</h3>
+                <p className="mt-2 leading-relaxed text-pretty text-muted-foreground">
                   {group.items}
-                </dd>
+                </p>
               </div>
-            ))}
-          </dl>
+            );
+          })}
+          <div
+            className={`${TILE} grid gap-6 md:col-span-2 lg:col-span-12 lg:grid-cols-[1fr_1.6fr] lg:gap-16`}
+          >
+            <div>
+              <h3 className="text-2xl font-semibold">{t.alsoTitle}</h3>
+              <p className="mt-3 max-w-[40ch] leading-relaxed text-pretty text-muted-foreground">
+                {t.alsoNote}
+              </p>
+            </div>
+            <dl className="grid gap-x-10 gap-y-5 sm:grid-cols-3">
+              {localize<readonly Group[]>(ALSO, lang).map((group) => (
+                <div key={group.label}>
+                  <dt className="text-[15px] font-semibold">{group.label}</dt>
+                  <dd className="mt-1 text-[15px] leading-relaxed text-muted-foreground">
+                    {group.items}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </div>
     </section>

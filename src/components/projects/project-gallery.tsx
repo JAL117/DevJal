@@ -6,6 +6,7 @@ import { ChevronDown } from "lucide-react";
 import { useLocale } from "@/components/i18n/locale-provider";
 import { usePrefersReducedMotion } from "@/components/motion/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
+import { actionClass } from "@/components/ui/action";
 import { isTall, useProjectViewer, type GalleryItem } from "./project-viewer";
 
 const TEXT = {
@@ -137,7 +138,10 @@ export function ProjectGallery({ items }: { items: readonly GalleryItem[] }) {
         <button
           type="button"
           onClick={() => setExpanded(true)}
-          className="group inline-flex h-11 cursor-pointer items-center gap-2 rounded-xl border border-border bg-card px-4 font-medium transition-colors hover:border-brand hover:bg-accent"
+          className={cn(
+            "group cursor-pointer",
+            actionClass({ variant: "secondary", size: "sm" }),
+          )}
         >
           {t.more(hidden)}
           <ChevronDown

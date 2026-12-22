@@ -4,6 +4,7 @@ import { getFeaturedProjects, getProjects } from "@/data/projects";
 import { ProjectCard } from "@/components/projects/project-card";
 import { PROJECTS_NOTE } from "@/components/projects/view-content";
 import { localeHref, type Locale } from "@/lib/i18n";
+import { actionClass } from "@/components/ui/action";
 
 const TEXT = {
   es: {
@@ -46,7 +47,7 @@ export function FeaturedProjects({ lang }: { lang: Locale }) {
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
         <Link
           href={localeHref("/projects", lang)}
-          className="group inline-flex h-11 w-fit shrink-0 items-center gap-2 rounded-xl border border-border bg-card px-4 font-medium transition-colors hover:border-brand hover:bg-accent"
+          className={`group w-fit shrink-0 ${actionClass({ variant: "secondary", size: "sm" })}`}
         >
           {t.all(getProjects(lang).length)}
           <ArrowRight

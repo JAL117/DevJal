@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLocale } from "@/components/i18n/locale-provider";
 import { localeHref } from "@/lib/i18n";
+import { actionClass } from "@/components/ui/action";
 
 const TEXT = {
   es: {
@@ -35,13 +36,13 @@ export default function NotFound() {
       <div className="mt-9 flex flex-wrap gap-3">
         <Link
           href={localeHref("/", lang)}
-          className="inline-flex h-12 items-center rounded-xl bg-brand px-5 font-medium text-brand-foreground transition-opacity hover:opacity-90"
+          className={actionClass()}
         >
           {t.home}
         </Link>
         <Link
           href={localeHref("/projects", lang)}
-          className="inline-flex h-12 items-center rounded-xl border border-border bg-card px-5 font-medium transition-colors hover:bg-accent"
+          className={actionClass({ variant: "secondary" })}
         >
           {t.projects}
         </Link>
